@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>พี่เพ็ญ — ผู้ช่วยดูแลตู้เย็นในกลุ่ม LINE บ้าน (@ppen) | Baha Studio</title>
+  <meta name="description" content="ผู้ช่วยดูแลตู้เย็นในกลุ่ม LINE บ้าน แค่พิมพ์บอกเหมือนคุยกับคนในบ้าน พี่เพ็ญช่วยจำของในตู้ เตือนก่อนเสีย คิดเมนูจากของใกล้หมด และเช็กวัตถุดิบที่ขาดให้ทันที ไม่ต้องโหลดแอป ใช้งานฟรีตลอดช่วง Pilot โดย Baha Studio" />
+
+  <!-- Google Fonts: Mali (signature), Prompt (headings), Noto Sans Thai (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & QRCode.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#f6f2ea',
+            warmwhite: '#fffdf9',
+            linen: '#f3e8da',
+            hairline: '#e2d9ca',
+            forest: {
+              DEFAULT: '#263d28',
+              deep: '#1c2e1e',
+            },
+            sage: {
+              DEFAULT: '#55734f',
+              dark: '#3c5937',
+              soft: '#eaf1e8',
+            },
+            terra: {
+              DEFAULT: '#b85224',
+              dark: '#963f18',
+              soft: '#fdf1ea',
+            },
+            honey: {
+              DEFAULT: '#f3c97b',
+              soft: '#fef7e6',
+            },
+            ambermuted: {
+              DEFAULT: '#9a580a',
+              soft: '#fef3e2',
+            },
+            brick: {
+              DEFAULT: '#a63735',
+              soft: '#fdecec',
+            },
+            ink: {
+              DEFAULT: '#243024',
+              muted: '#4e5c4e',
+            },
+            linechat: {
+              bg: '#dce6f1',
+              time: '#334559',
+            },
+          },
+          fontFamily: {
+            sans: ['Loma', 'Noto Sans Thai', 'sans-serif'],
+            display: ['Loma', 'Prompt', 'Noto Sans Thai', 'sans-serif'],
+            hand: ['Mali', 'cursive'],
+          },
+          boxShadow: {
+            warm: '0 14px 36px -12px rgba(68, 49, 28, 0.13)',
+            card: '0 4px 16px -4px rgba(68, 49, 28, 0.08)',
+            float: '0 12px 28px -6px rgba(28, 46, 30, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Loma', 'Noto Sans Thai', sans-serif;
+      background-color: #f6f2ea;
+      color: #243024;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Loma', 'Prompt', 'Noto Sans Thai', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .font-hand {
+      font-family: 'Mali', cursive;
+    }
+
+    /* Subtle watercolor radial glow for Hero */
+    .watercolor-hero {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(184, 82, 36, 0.10) 0%, rgba(246, 242, 234, 0) 46%),
+        radial-gradient(circle at 12% 82%, rgba(85, 115, 79, 0.13) 0%, rgba(246, 242, 234, 0) 48%),
+        radial-gradient(circle at 52% 40%, rgba(243, 201, 123, 0.12) 0%, rgba(246, 242, 234, 0) 54%),
+        #f6f2ea;
+    }
+
+    /* Hand-drawn underline accent */
+    .hand-underline {
+      position: relative;
+      display: inline-block;
+      color: #b85224;
+      white-space: nowrap;
+    }
+    .hand-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 6px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 12' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C48 2, 108 11, 177 4' stroke='%23b85224' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
+
+    /* =====================================================================
+       v3.1 CRITICAL FIX: Explicit CSS-only state control for .loop-tab
+       Zero hardcoded Tailwind text-color classes inside .loop-tab children!
+       ===================================================================== */
+    .loop-tab {
+      background-color: #ffffff;
+      border: 2px solid #c9d7c5;
+      border-radius: 1rem;
+      padding: 0.875rem 1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      width: 100%;
+    }
+    .loop-tab:hover:not(.is-active) {
+      background-color: #f3f8f1;
+      border-color: #55734f;
+    }
+    .loop-tab:focus-visible {
+      outline: 3px solid #f3c97b;
+      outline-offset: 2px;
+    }
+    .loop-tab .tab-step-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background-color: #eaf1e8;
+      color: #2c4729;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .loop-tab .tab-title {
+      font-family: 'Loma', 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #243024;
+      transition: color 0.18s ease;
+    }
+    .loop-tab .tab-sub {
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #4e5c4e;
+      transition: color 0.18s ease;
+    }
+
+    /* Active .loop-tab state (>= 7:1 WCAG AAA contrast) */
+    .loop-tab.is-active {
+      background-color: #3c5937;
+      border-color: #2b4227;
+      box-shadow: 0 8px 20px rgba(38, 61, 40, 0.22);
+    }
+    .loop-tab.is-active .tab-step-pill {
+      background-color: #f3c97b;
+      color: #1d2e1b;
+    }
+    .loop-tab.is-active .tab-title {
+      color: #ffffff;
+    }
+    .loop-tab.is-active .tab-sub {
+      color: #e4efe1;
+    }
+
+    /* =====================================================================
+       v3.1 CRITICAL FIX: Explicit CSS-only state control for .app-tab-btn
+       Inside dark forest green (#263d28) Proof Band
+       ===================================================================== */
+    .app-tab-btn {
+      flex: 1 1 0%;
+      padding: 0.625rem 0.875rem;
+      border-radius: 9999px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      background-color: rgba(255, 253, 249, 0.12);
+      border: 1px solid rgba(255, 253, 249, 0.28);
+      color: #fffdf9;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .app-tab-btn:hover:not(.is-active) {
+      background-color: rgba(255, 253, 249, 0.22);
+      border-color: rgba(255, 253, 249, 0.45);
+    }
+    .app-tab-btn:focus-visible {
+      outline: 3px solid #f3c97b;
+      outline-offset: 2px;
+    }
+    .app-tab-btn.is-active {
+      background-color: #f3c97b;
+      border-color: #f3c97b;
+      color: #1d2e1b;
+      font-weight: 700;
+    }
+
+    /* Subtle reveal animation */
+    .fade-in-panel {
+      animation: softReveal 0.18s ease-out;
+    }
+    @keyframes softReveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FAQ chevron */
+    .faq-chevron {
+      transition: transform 0.22s ease;
+    }
+    .faq-btn[aria-expanded="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Scroll-aware sticky bars */
+    .sticky-bar-hidden {
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .sticky-bar-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Custom scrollbar for PDPA modal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 7px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f6f2ea;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #c7bba7;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-ink selection:bg-terra-soft selection:text-terra-dark overflow-x-hidden">
+
+  <!-- ==================== 0. SLIM STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-2.5 min-w-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage rounded-full pr-1">
+        <img
+          src="phi-phen-avatar.jpg"
+          alt="รูปโปรไฟล์พี่เพ็ญ"
+          data-avatar="phiphen"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border-2 border-warmwhite shadow-xs bg-sage-soft shrink-0"
+        />
+        <div class="leading-tight">
+          <span class="block text-lg sm:text-xl font-bold text-ink whitespace-nowrap">พี่เพ็ญ</span>
+          <span class="hidden md:block text-[13px] font-medium text-ink-muted whitespace-nowrap">@ppen · ผู้ช่วยตู้เย็นใน LINE</span>
+        </div>
+      </a>
+
+      <!-- 4 Desktop Anchor Links -->
+      <nav aria-label="เมนูหลัก" class="hidden lg:flex items-center gap-6 text-[15px] font-semibold text-ink-muted">
+        <a href="#food-loop" class="hover:text-sage-dark transition-colors py-1 whitespace-nowrap">วงจรดูแลตู้เย็น</a>
+        <a href="#proof-band" class="hover:text-sage-dark transition-colors py-1 whitespace-nowrap">หน้าตาในแอป</a>
+        <a href="#backstory" class="hover:text-sage-dark transition-colors py-1 whitespace-nowrap">ที่มา</a>
+        <a href="#how-to-start" class="hover:text-sage-dark transition-colors py-1 whitespace-nowrap">วิธีเริ่มใช้</a>
+      </nav>
+
+      <!-- Single-line CTA & Mobile Menu Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://line.me/R/ti/p/@ppen"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center bg-sage-dark hover:bg-forest text-white text-[14px] sm:text-[15px] font-semibold px-4 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-xs transition-colors whitespace-nowrap shrink-0"
+        >
+          <span>เพิ่มเพื่อน @ppen</span>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="เปิดเมนูนำทาง"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="lg:hidden p-2 rounded-xl text-ink hover:bg-warmwhite border border-transparent hover:border-hairline transition-colors shrink-0"
+        >
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-hairline bg-warmwhite px-4 py-3 space-y-1 shadow-warm">
+      <a href="#food-loop" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-[16px] font-semibold text-ink hover:bg-sage-soft hover:text-sage-dark">วงจรดูแลตู้เย็น</a>
+      <a href="#proof-band" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-[16px] font-semibold text-ink hover:bg-sage-soft hover:text-sage-dark">หน้าตาในแอป</a>
+      <a href="#backstory" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-[16px] font-semibold text-ink hover:bg-sage-soft hover:text-sage-dark">ที่มา</a>
+      <a href="#how-to-start" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-[16px] font-semibold text-ink hover:bg-sage-soft hover:text-sage-dark">วิธีเริ่มใช้</a>
+      <a href="#faq" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-[16px] font-semibold text-ink hover:bg-sage-soft hover:text-sage-dark">คำถามที่พบบ่อย (FAQ)</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== 1. HERO + COMPACT PAIN STRIP ==================== -->
+    <section id="hero-section" class="watercolor-hero pt-8 pb-10 sm:pt-14 sm:pb-14 border-b border-hairline">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-10">
+
+        <!-- Hero 2-Column Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          <!-- Left Column: Copy + CTAs + Trust Strip -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 bg-warmwhite text-sage-dark text-[14px] sm:text-[15px] font-semibold px-4 py-1.5 rounded-full border border-sage/30 shadow-card">
+              <span>🏡 ผู้ช่วยดูแลตู้เย็นในกลุ่ม LINE บ้าน</span>
+            </div>
+
+            <h1 class="text-[28px] sm:text-[38px] lg:text-[42px] font-bold text-ink leading-[1.3]">
+              ของในตู้ไม่เสีย ไม่ซื้อซ้ำ แค่<span class="hand-underline">พิมพ์บอกพี่เพ็ญ</span>ในกลุ่ม LINE บ้านค่ะ
+            </h1>
+
+            <p class="text-[16px] sm:text-[17px] text-ink-muted leading-relaxed">
+              พิมพ์เหมือนคุยกับคนในบ้าน ไม่ต้องโหลดแอป ไม่ต้องจำคำสั่ง ทุกคนในบ้านช่วยกันอัปเดตได้ ใช้ฟรีช่วงทดลอง
+            </p>
+
+            <!-- CTA Row -->
+            <div class="pt-1 space-y-3.5">
+              <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                <a
+                  href="https://line.me/R/ti/p/@ppen"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2.5 bg-sage-dark hover:bg-forest text-white font-semibold text-[16px] sm:text-[17px] px-7 py-3.5 sm:py-4 rounded-2xl shadow-warm transition-colors"
+                >
+                  <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 5.82 2 10.5c0 2.9 1.72 5.46 4.38 7.02-.14.52-.5 1.88-.57 2.18-.09.38.14.37.3.27.12-.08 1.97-1.34 2.77-1.88.99.27 2.04.41 3.12.41 5.52 0 10-3.82 10-8.5S17.52 2 12 2z"/>
+                  </svg>
+                  <span>เพิ่มเพื่อนพี่เพ็ญ ใช้ฟรี</span>
+                </a>
+
+                <button
+                  type="button"
+                  data-open-qr
+                  class="hidden sm:inline-flex items-center justify-center gap-2 bg-warmwhite hover:bg-sage-soft text-ink font-semibold text-[15px] px-5 py-3.5 sm:py-4 rounded-2xl border-2 border-hairline hover:border-sage/40 transition-colors shadow-card"
+                >
+                  <svg class="w-5 h-5 shrink-0 text-sage-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 3h3m0 0h4m-4 0v4m0-7h4" />
+                  </svg>
+                  <span>สแกน QR บนคอม</span>
+                </button>
+              </div>
+
+              <!-- Trust Strip -->
+              <div class="inline-flex flex-wrap items-center gap-2 bg-warmwhite border border-hairline text-ink text-[14px] sm:text-[15px] font-medium px-4 py-2.5 rounded-2xl shadow-card">
+                <span aria-hidden="true">🛡️</span>
+                <span>ใช้ฟรีช่วงทดลอง · ไม่มีโฆษณา ไม่ขายข้อมูล · ลบข้อมูลบ้านได้เอง</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Realistic LINE Group Chat Mockup -->
+          <div class="lg:col-span-6">
+            <div class="max-w-[500px] mx-auto lg:ml-auto">
+              <div class="bg-warmwhite rounded-[28px] border border-hairline shadow-warm overflow-hidden">
+                <!-- LINE Header -->
+                <div class="bg-forest text-white px-5 py-3.5 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="text-white/85 text-2xl leading-none" aria-hidden="true">‹</span>
+                    <div>
+                      <div class="text-[16px] font-bold leading-snug">บ้านเรา (4)</div>
+                      <div class="text-[13px] text-white/85">คุณแม่, คุณพ่อ, น้องมายด์, พี่เพ็ญ</div>
+                    </div>
+                  </div>
+                  <span class="text-[13px] bg-white/15 px-3 py-1 rounded-full font-semibold">LINE</span>
+                </div>
+
+                <!-- Chat Canvas (#dce6f1 with #334559 high-contrast timestamps) -->
+                <div class="bg-linechat-bg p-4 sm:p-6 space-y-4 text-[15px] sm:text-[16px] leading-relaxed">
+                  <!-- คุณแม่ -->
+                  <div class="flex flex-col items-end">
+                    <span class="text-[13px] font-semibold text-linechat-time mb-1 mr-1">น้องมายด์</span>
+                    <div class="flex justify-end items-end gap-2 w-full">
+                      <div class="text-[12px] font-medium text-linechat-time text-right leading-tight mb-1 shrink-0">
+                        <div>อ่านแล้ว 4</div>
+                        <div>16:10</div>
+                      </div>
+                      <div class="bg-[#d1ebb7] text-ink px-4 py-3 rounded-2xl rounded-tr-sm shadow-xs max-w-[82%] font-medium">
+                        พี่เพ็ญ แม่ซื้อปลาทูมา 4 ตัว
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- พี่เพ็ญ -->
+                  <div class="flex items-start gap-2.5">
+                    <img
+                      src="phi-phen-avatar.jpg"
+                      alt="พี่เพ็ญ"
+                      data-avatar="phiphen"
+                      class="w-10 h-10 rounded-full object-cover shrink-0 border-2 border-white bg-sage-soft shadow-xs"
+                    />
+                    <div class="max-w-[86%]">
+                      <div class="text-[14px] font-semibold text-linechat-time mb-1 ml-1">พี่เพ็ญ</div>
+                      <div id="hero-reply-active" class="bg-warmwhite text-ink px-4 py-3.5 rounded-2xl rounded-tl-sm shadow-xs space-y-2.5">
+                        <p>
+                          📝 <strong>ปลาทู 4 ตัว</strong> → ตู้เย็น · หมดใน 2 วัน · คุณแม่ซื้อมา ขอบคุณนะคะ 🙏
+                        </p>
+                        <p class="bg-sage-soft text-sage-dark px-3.5 py-2 rounded-xl text-[15px] font-semibold">
+                          ❄️ เก็บได้แค่ 2 วัน แช่ฟรีซ 3 ตัวไหม?
+                        </p>
+                      </div>
+                      <div id="hero-reply-canceled" class="hidden bg-warmwhite text-ink-muted px-4 py-3.5 rounded-2xl rounded-tl-sm shadow-xs text-[15px]">
+                        ↩️ ยกเลิกรายการปลาทู 4 ตัวแล้วค่ะ
+                      </div>
+
+                      <div class="mt-2.5 ml-1 flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          id="hero-undo-btn"
+                          class="inline-flex items-center gap-1.5 text-[14px] font-semibold bg-warmwhite hover:bg-sage-soft text-ink border border-hairline px-3.5 py-1.5 rounded-full shadow-xs transition-colors"
+                        >
+                          ↩️ ยกเลิก
+                        </button>
+                        <span class="text-[13px] font-medium text-linechat-time">ทุกการบันทึกกด ↩️ ยกเลิกได้ทันที</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Compact Pain Strip (2x2 mobile / 4-col desktop) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-2">
+          <div class="bg-warmwhite rounded-2xl p-4 border border-hairline shadow-card">
+            <div class="font-bold text-[15px] sm:text-[16px] text-ink">🛒 ซื้อซ้ำ ซื้อเกิน</div>
+            <p class="text-[14px] text-ink-muted mt-1 leading-snug">ไม่รู้ในตู้มีอะไรอยู่แล้ว</p>
+          </div>
+          <div class="bg-warmwhite rounded-2xl p-4 border border-hairline shadow-card">
+            <div class="font-bold text-[15px] sm:text-[16px] text-ink">🥬 ลืมไว้ท้ายตู้จนเสีย</div>
+            <p class="text-[14px] text-ink-muted mt-1 leading-snug">มารู้อีกทีก็ต้องทิ้งแล้ว</p>
+          </div>
+          <div class="bg-warmwhite rounded-2xl p-4 border border-hairline shadow-card">
+            <div class="font-bold text-[15px] sm:text-[16px] text-ink">📝 จดยาก แถมจดคนเดียว</div>
+            <p class="text-[14px] text-ink-muted mt-1 leading-snug">แอปทั่วไปต้องกรอกทีละช่องจนเลิกใช้</p>
+          </div>
+          <div class="bg-warmwhite rounded-2xl p-4 border border-hairline shadow-card">
+            <div class="font-bold text-[15px] sm:text-[16px] text-ink">🍳 เย็นนี้กินอะไรดี</div>
+            <p class="text-[14px] text-ink-muted mt-1 leading-snug">คำถามเดิมที่ปวดหัวทุกวัน</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 2. ONE UNIFIED SECTION: THE FOCUSED LOOP ==================== -->
+    <section id="food-loop" class="py-12 sm:py-16 bg-warmwhite border-b border-hairline scroll-mt-16">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6">
+
+        <!-- Section Header + 1-Line Bridge Cue -->
+        <div class="max-w-3xl space-y-2.5">
+          <span class="inline-block text-[14px] font-semibold text-sage-dark bg-sage-soft border border-sage/25 px-3.5 py-1 rounded-full">
+            ดูแลครบจบในแชทเดียว
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink leading-snug">
+            ดูแลตู้เย็นครบวงจร แค่พิมพ์บอกในกลุ่ม LINE
+          </h2>
+          <p class="text-[15px] sm:text-[16px] text-ink-muted leading-relaxed">
+            แตะดูทีละขั้น ตั้งแต่จดของเข้าตู้ จนซื้อของกลับมาเข้าตู้อีกรอบ พี่เพ็ญดูแลให้ครบจากแชทเดียวค่ะ
+          </p>
+        </div>
+
+        <!-- 4-Step Loop Switcher (Pure CSS state control via .loop-tab & .is-active) -->
+        <div role="tablist" aria-label="4 ขั้นตอนดูแลตู้เย็นกับพี่เพ็ญ" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <button
+            type="button"
+            role="tab"
+            id="tab-log"
+            aria-selected="true"
+            aria-controls="panel-log"
+            data-loop-tab="panel-log"
+            class="loop-tab is-active"
+          >
+            <div class="flex items-center gap-2">
+              <span class="tab-step-pill">①</span>
+              <span class="tab-title">จดเข้าตู้</span>
+            </div>
+            <span class="tab-sub">พิมพ์รวดเดียว เดาวันหมดให้</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-fridge"
+            aria-selected="false"
+            aria-controls="panel-fridge"
+            data-loop-tab="panel-fridge"
+            class="loop-tab"
+          >
+            <div class="flex items-center gap-2">
+              <span class="tab-step-pill">②</span>
+              <span class="tab-title">เช็กตู้และเตือน</span>
+            </div>
+            <span class="tab-sub">เตือนก่อนเสีย บ้านซื้อกับข้าวก็ใช้คุ้ม</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-menu"
+            aria-selected="false"
+            aria-controls="panel-menu"
+            data-loop-tab="panel-menu"
+            class="loop-tab"
+          >
+            <div class="flex items-center gap-2">
+              <span class="tab-step-pill">③</span>
+              <span class="tab-title">ทำอะไรกินดี และของที่ขาด</span>
+            </div>
+            <span class="tab-sub">ดันของใกล้หมด เช็กครบยันเครื่องปรุง</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-market"
+            aria-selected="false"
+            aria-controls="panel-market"
+            data-loop-tab="panel-market"
+            class="loop-tab"
+          >
+            <div class="flex items-center gap-2">
+              <span class="tab-step-pill">④</span>
+              <span class="tab-title">เช็กตลาด และซื้อครบ</span>
+            </div>
+            <span class="tab-sub">กันซื้อซ้ำ วนกลับเข้าตู้อัตโนมัติ</span>
+          </button>
+        </div>
+
+        <!-- Showcase Container with Consistent Desktop min-height -->
+        <div class="bg-cream rounded-[28px] border border-hairline p-4 sm:p-6 shadow-card md:min-h-[520px] flex flex-col justify-between">
+
+          <!-- ========== PANEL ③ (DEFAULT ACTIVE): ทำอะไรกินดี + เช็กวัตถุดิบเมนู ========== -->
+          <div id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" class="loop-panel hidden fade-in-panel space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+              <!-- Left: พี่เพ็ญว่าทำอะไรกินดี -->
+              <div class="lg:col-span-6 bg-linechat-bg rounded-3xl p-3.5 sm:p-4">
+                <div class="bg-warmwhite rounded-2xl p-4 sm:p-5 border border-hairline space-y-4">
+                  <div>
+                    <div class="font-bold text-[17px] text-ink">🍳 พี่เพ็ญว่าทำอะไรกินดี</div>
+                    <p class="text-[14px] text-sage-dark font-semibold mt-0.5">
+                      👆 แตะชื่อเมนูใดก็ได้เพื่อเช็กวัตถุดิบฝั่งขวา
+                    </p>
+                  </div>
+
+                  <!-- ทำได้เลย -->
+                  <div class="space-y-2">
+                    <div class="text-[14px] font-bold text-sage-dark">✅ ทำได้เลย (ใช้ของใกล้หมดก่อน)</div>
+                    <div class="space-y-2">
+                      <button type="button" data-select-menu="ปลาผัดขึ้นฉ่าย" class="menu-select-card w-full text-left px-3.5 py-2.5 rounded-2xl border border-hairline bg-cream hover:bg-sage-soft/60 transition-all flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-[15px] text-ink">ปลาผัดขึ้นฉ่าย</span>
+                        <span class="text-[13px] font-semibold bg-brick-soft text-brick px-2.5 py-0.5 rounded-full">⏰ หมดวันนี้</span>
+                      </button>
+                      <button type="button" data-select-menu="แกงจืดไข่น้ำ" class="menu-select-card w-full text-left px-3.5 py-2.5 rounded-2xl border border-hairline bg-cream hover:bg-sage-soft/60 transition-all flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-[15px] text-ink">แกงจืดไข่น้ำ</span>
+                        <span class="text-[13px] font-semibold bg-ambermuted-soft text-ambermuted px-2.5 py-0.5 rounded-full">⏰ อีก 1 วัน</span>
+                      </button>
+                      <button type="button" data-select-menu="ไข่เจียว" class="menu-select-card w-full text-left px-3.5 py-2.5 rounded-2xl border border-hairline bg-cream hover:bg-sage-soft/60 transition-all flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-[15px] text-ink">ไข่เจียว</span>
+                        <span class="text-[13px] font-semibold bg-sage-soft text-sage-dark px-2.5 py-0.5 rounded-full">ของครบ</span>
+                      </button>
+                      <button type="button" data-select-menu="ไข่ตุ๋น" class="menu-select-card w-full text-left px-3.5 py-2.5 rounded-2xl border border-hairline bg-cream hover:bg-sage-soft/60 transition-all flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-[15px] text-ink">ไข่ตุ๋น</span>
+                        <span class="text-[13px] font-semibold bg-sage-soft text-sage-dark px-2.5 py-0.5 rounded-full">ของครบ</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- ขาดอีกอย่างเดียว -->
+                  <div class="space-y-2 pt-1">
+                    <div class="text-[14px] font-bold text-ink">🛒 ขาดอีกอย่างเดียว</div>
+                    <div class="space-y-2">
+                      <div data-select-menu-wrap="ข้าวต้มหมูสับ" class="menu-select-wrap rounded-2xl border border-hairline bg-cream hover:bg-sage-soft/45 p-3 transition-all flex flex-wrap items-center justify-between gap-2">
+                        <button type="button" data-select-menu="ข้าวต้มหมูสับ" class="text-left flex-1 min-w-[150px]">
+                          <div class="font-bold text-[15px] text-ink">ข้าวต้มหมูสับ</div>
+                          <div class="text-[13px] text-ink-muted">ขาด หมูสับ</div>
+                        </button>
+                        <button type="button" data-shop-item="หมูสับ" class="shop-add-pill text-[14px] font-semibold px-3 py-1.5 rounded-full border border-sage text-sage-dark bg-warmwhite hover:bg-sage-dark hover:text-white transition-colors shrink-0">+ หมูสับ</button>
+                      </div>
+
+                      <!-- Default Selected: ปลานึ่งซีอิ๊ว -->
+                      <div data-select-menu-wrap="ปลานึ่งซีอิ๊ว" class="menu-select-wrap rounded-2xl border-2 border-sage-dark bg-sage-soft/65 p-3 transition-all flex flex-wrap items-center justify-between gap-2">
+                        <button type="button" data-select-menu="ปลานึ่งซีอิ๊ว" class="text-left flex-1 min-w-[150px]">
+                          <div class="font-bold text-[15px] text-sage-dark flex items-center gap-1.5">
+                            <span>ปลานึ่งซีอิ๊ว</span>
+                            <span class="text-[12px] bg-sage-dark text-white px-2 py-0.5 rounded-full font-semibold">กำลังดูอยู่</span>
+                          </div>
+                          <div class="text-[13px] text-ink-muted">ขาด ปลากะพง / ปลาดอรี่ / ปลาทับทิม</div>
+                        </button>
+                        <button type="button" data-shop-item="ปลากะพง" class="shop-add-pill text-[14px] font-semibold px-3 py-1.5 rounded-full border border-sage text-sage-dark bg-warmwhite hover:bg-sage-dark hover:text-white transition-colors shrink-0">+ ปลากะพง</button>
+                      </div>
+
+                      <div data-select-menu-wrap="ผัดวุ้นเส้นใส่ไข่" class="menu-select-wrap rounded-2xl border border-hairline bg-cream hover:bg-sage-soft/45 p-3 transition-all flex flex-wrap items-center justify-between gap-2">
+                        <button type="button" data-select-menu="ผัดวุ้นเส้นใส่ไข่" class="text-left flex-1 min-w-[150px]">
+                          <div class="font-bold text-[15px] text-ink">ผัดวุ้นเส้นใส่ไข่</div>
+                          <div class="text-[13px] text-ink-muted">ขาด วุ้นเส้น</div>
+                        </button>
+                        <button type="button" data-shop-item="วุ้นเส้น" class="shop-add-pill text-[14px] font-semibold px-3 py-1.5 rounded-full border border-sage text-sage-dark bg-warmwhite hover:bg-sage-dark hover:text-white transition-colors shrink-0">+ วุ้นเส้น</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="text-[14px] text-ink-muted pt-2 border-t border-hairline">
+                    📅 ทุกวันอาทิตย์ พี่เพ็ญจัดแผนเมนู 7 วันจากของใกล้หมดให้ด้วยค่ะ
+                  </p>
+                </div>
+              </div>
+
+              <!-- Right: Always-Visible Ingredient Inspector -->
+              <div class="lg:col-span-6 bg-linechat-bg rounded-3xl p-3.5 sm:p-4">
+                <div class="flex items-start gap-2.5">
+                  <img src="phi-phen-avatar.jpg" alt="พี่เพ็ญ" data-avatar="phiphen" class="w-9 h-9 rounded-full object-cover border-2 border-white bg-sage-soft shrink-0 shadow-xs" />
+                  <div id="menu-detail-card" class="bg-warmwhite rounded-2xl rounded-tl-sm p-4 sm:p-5 border border-hairline shadow-xs w-full space-y-3.5 text-[15px]">
+                    <!-- Rendered via JS (default = ปลานึ่งซีอิ๊ว) -->
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Live Shopping List Bar & Inline Drawer -->
+            <div class="bg-warmwhite rounded-2xl border border-hairline p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    id="shopping-badge-btn"
+                    aria-expanded="false"
+                    aria-controls="shopping-drawer"
+                    class="inline-flex items-center gap-2 bg-sage-soft hover:bg-sage-dark hover:text-white text-sage-dark font-bold text-[15px] px-4 py-2 rounded-xl border border-sage/30 transition-colors"
+                  >
+                    <span>🛒 รายการซื้อตอนนี้ (<strong id="shopping-count-num">0</strong>)</span>
+                    <span class="text-[13px]">▾</span>
+                  </button>
+                  <span class="text-[14px] text-ink-muted">
+                    ลองกดปุ่ม <strong class="text-ink">+</strong> ที่เมนูหรือของที่ขาด แล้วกดดูรายการซื้อตรงนี้ได้เลยค่ะ
+                  </span>
+                </div>
+              </div>
+
+              <div id="shopping-drawer" class="hidden pt-3 border-t border-hairline fade-in-panel space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold text-[15px] text-ink">รายการซื้อที่เพิ่มไว้:</div>
+                  <div class="flex items-center gap-3">
+                    <button type="button" id="clear-shopping-btn" class="hidden text-[14px] font-semibold text-brick hover:underline">ล้างทั้งหมด</button>
+                    <button type="button" id="close-shopping-drawer" class="text-[14px] font-semibold text-ink-muted hover:text-ink underline">ซ่อน</button>
+                  </div>
+                </div>
+                <div id="shopping-drawer-list" class="flex flex-wrap gap-2 text-[14px]">
+                  <span class="text-ink-muted">ยังไม่มีรายการ ลองกดปุ่ม + ที่เมนูหรือของที่ขาดได้เลยค่ะ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== PANEL ①: จดเข้าตู้ ========== -->
+          <div id="panel-log" role="tabpanel" aria-labelledby="tab-log" class="loop-panel fade-in-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center py-2">
+              <div class="lg:col-span-5 space-y-3">
+                <span class="inline-block text-[13px] font-bold text-sage-dark bg-sage-soft px-3 py-1 rounded-full">ขั้นที่ 1 · จดเข้าตู้</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-ink leading-snug">พิมพ์รวดเดียวหลายอย่าง เดาวันหมดอายุให้เอง</h3>
+                <p class="text-[15px] sm:text-[16px] text-ink-muted leading-relaxed">
+                  ไม่ต้องกรอกทีละช่อง แค่พิมพ์บอกเหมือนคุยกับคนในบ้าน พี่เพ็ญแยกของแต่ละชนิด ตั้งวันหมดอายุตามอากาศเมืองไทย และจัดหมวดให้เองแม้เจอของใหม่ค่ะ
+                </p>
+                <div class="bg-warmwhite border border-hairline rounded-2xl p-3.5 text-[14px] text-ink-muted">
+                  ↩️ ถ้าพิมพ์ผิดหรือระบบเดาพลาด กดปุ่ม <strong class="text-ink">ยกเลิก</strong> ได้ทันทีทุกครั้ง
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 bg-linechat-bg rounded-3xl p-4 sm:p-5 space-y-4 text-[15px] sm:text-[16px]">
+                <div class="flex flex-col items-end">
+                  <span class="text-[13px] font-semibold text-linechat-time mb-1 mr-1">คุณแม่</span>
+                  <div class="flex justify-end items-end gap-2 w-full">
+                    <div class="text-[12px] font-medium text-linechat-time text-right leading-tight mb-1 shrink-0">
+                      <div>อ่านแล้ว 4</div>
+                      <div>11:20</div>
+                    </div>
+                    <div class="bg-[#d1ebb7] text-ink px-4 py-3 rounded-2xl rounded-tr-sm shadow-xs max-w-[85%] font-medium">
+                      พี่เพ็ญ ซื้อหมูสับ 2 แพ็ก เนยเค็ม 2 ก้อน ผักบุ้ง 1 กำ
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <img src="phi-phen-avatar.jpg" alt="พี่เพ็ญ" data-avatar="phiphen" class="w-10 h-10 rounded-full object-cover border-2 border-white bg-sage-soft shrink-0" />
+                  <div class="max-w-[88%]">
+                    <div class="text-[14px] font-semibold text-linechat-time mb-1 ml-1">พี่เพ็ญ</div>
+                    <div class="bg-warmwhite text-ink px-4 py-3.5 rounded-2xl rounded-tl-sm shadow-xs space-y-2">
+                      <p>📝 <strong>หมูสับ 2 แพ็ก</strong> → ตู้เย็น · หมดใน 1 วัน</p>
+                      <p>📝 <strong>ผักบุ้ง 1 กำ</strong> → ตู้เย็น · หมดใน 3 วัน</p>
+                      <p>📝 <strong>เนยเค็ม 2 ก้อน</strong> → ตู้เย็น · หมดใน 30 วัน</p>
+                      <p class="text-ink-muted">ซื้อเองทั้งหมด</p>
+                      <p class="bg-sage-soft text-sage-dark px-3 py-1.5 rounded-xl text-[14px] font-semibold">
+                        🆕 ของใหม่ จัดเป็นนม/ไข่/เต้าหู้ · กด ↩️ ยกเลิกได้ทันที
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== PANEL ②: เช็กตู้ & เตือนหมดอายุ ========== -->
+          <div id="panel-fridge" role="tabpanel" aria-labelledby="tab-fridge" class="loop-panel hidden fade-in-panel space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-ink">🧊 การ์ดตู้เย็น (ลองกดเล่นได้เลย)</h3>
+                <p class="text-[14px] text-ink-muted">แตะป้ายวันเพื่อต่ออายุ (ของจริงเลือก 3, 5 หรือ 7 วัน) · แตะ ✅ ที่ไข่ไก่เพื่อแบ่งใช้ 1/2/3 ฟอง · แตะ ❄️ ย้ายเข้าฟรีซ</p>
+              </div>
+              <button
+                type="button"
+                id="reset-fridge-btn"
+                class="hidden text-[14px] font-semibold text-terra bg-terra-soft hover:bg-terra hover:text-white px-3.5 py-1.5 rounded-full border border-terra/30 transition-colors"
+              >
+                ↺ รีเซ็ตตัวอย่าง
+              </button>
+            </div>
+
+            <div class="bg-linechat-bg rounded-3xl p-3.5 sm:p-5">
+              <div class="bg-warmwhite rounded-2xl border border-hairline overflow-hidden shadow-xs">
+                <div class="p-4 border-b border-hairline flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold text-[16px] sm:text-[17px] text-ink">🧊 ของในตู้เย็น (ตัวอย่าง <span id="fridge-total-count">4</span> รายการ)</div>
+                  <div class="text-[14px] font-semibold text-ink-muted">ของในบ้าน ~฿3,980</div>
+                </div>
+
+                <!-- 4 Columns Header -->
+                <div class="hidden sm:grid grid-cols-12 items-center px-4 py-2 bg-cream border-b border-hairline text-[13px] font-semibold text-ink-muted">
+                  <div class="col-span-5">รายการ</div>
+                  <div class="col-span-3 text-center">เหลือ</div>
+                  <div class="col-span-4 text-right pr-1">ใช้ ✅ · ทิ้ง 🗑️ · ย้าย ❄️</div>
+                </div>
+
+                <div id="fridge-card-rows" class="divide-y divide-hairline text-[15px]"></div>
+              </div>
+            </div>
+
+            <!-- 17:30 Evening Alert Highlight Bar -->
+            <div class="bg-ambermuted-soft border border-ambermuted/30 rounded-2xl p-4 text-[15px] text-ink leading-relaxed">
+              <strong class="text-ambermuted">⏰ เตือนช่วงเย็น 17:30 น.</strong> (ปรับเวลาและวันได้ · เงียบให้ถ้าไม่มีอะไรใหม่) — เหมาะมากแม้บ้านที่ซื้อกับข้าวพร้อมทานเข้าตู้เป็นประจำค่ะ
+            </div>
+          </div>
+
+          <!-- ========== PANEL ④: เช็กตลาด & ซื้อครบ ========== -->
+          <div id="panel-market" role="tabpanel" aria-labelledby="tab-market" class="loop-panel hidden fade-in-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch py-2">
+              <!-- Step 4A: At the market -->
+              <div class="lg:col-span-6 bg-linechat-bg rounded-3xl p-4 sm:p-5 space-y-3.5 text-[15px]">
+                <div class="inline-block bg-warmwhite text-sage-dark text-[13px] font-bold px-3 py-1 rounded-full">1. ยืนอยู่ตลาด ถามเช็กกันซื้อซ้ำ</div>
+                <div class="flex justify-end items-end gap-2">
+                  <span class="text-[12px] font-medium text-linechat-time mb-1">16:45</span>
+                  <div class="bg-[#d1ebb7] text-ink px-4 py-2.5 rounded-2xl rounded-tr-sm shadow-xs font-medium">
+                    พี่เพ็ญ แวะตลาด ซื้อไข่กับนมเพิ่มดีไหม
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <img src="phi-phen-avatar.jpg" alt="พี่เพ็ญ" data-avatar="phiphen" class="w-9 h-9 rounded-full object-cover border-2 border-white bg-sage-soft shrink-0" />
+                  <div class="bg-warmwhite text-ink px-4 py-3 rounded-2xl rounded-tl-sm shadow-xs space-y-1.5">
+                    <p>🥚 <strong>ไข่ไก่ยังมี 12 ฟอง</strong> (อีก 14 วัน) ไม่ต้องซื้อเพิ่มค่ะ</p>
+                    <p>🥛 <strong>นมสดหมดแล้ว</strong> แนะนำซื้อนมสดนะคะ</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4B: After shopping -->
+              <div class="lg:col-span-6 bg-linechat-bg rounded-3xl p-4 sm:p-5 space-y-3.5 text-[15px]">
+                <div class="inline-block bg-warmwhite text-sage-dark text-[13px] font-bold px-3 py-1 rounded-full">2. ซื้อเสร็จพิมพ์ “ซื้อครบ” วนกลับเข้าตู้</div>
+                <div class="flex justify-end items-end gap-2">
+                  <span class="text-[12px] font-medium text-linechat-time mb-1">17:15</span>
+                  <div class="bg-[#d1ebb7] text-ink px-4 py-2.5 rounded-2xl rounded-tr-sm shadow-xs font-medium">
+                    ซื้อครบ
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <img src="phi-phen-avatar.jpg" alt="พี่เพ็ญ" data-avatar="phiphen" class="w-9 h-9 rounded-full object-cover border-2 border-white bg-sage-soft shrink-0" />
+                  <div class="bg-warmwhite text-ink px-4 py-3 rounded-2xl rounded-tl-sm shadow-xs space-y-1.5">
+                    <p class="font-bold text-sage-dark">✅ ติ๊กรายการซื้อครบและนำเข้าตู้เย็นแล้วค่ะ</p>
+                    <p>• นมสด → ตู้เย็น (หมดใน 14 วัน)</p>
+                    <p>• ปลากะพง → ตู้เย็น (หมดใน 2 วัน)</p>
+                    <p>• ซีอิ๊วขาว → ตู้กับข้าว (มีแล้ว)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Reassurance Micro-Bar & Mid-Page CTA -->
+        <div class="bg-sage-soft border border-sage/25 rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-4">
+          <p class="text-[15px] sm:text-[16px] font-semibold text-ink text-center lg:text-left leading-relaxed">
+            💬 ทำกับข้าวเสร็จแค่จิ้ม <strong class="text-sage-dark">✅</strong> ไม่ต้องพิมพ์ · พี่เพ็ญตอบเฉพาะตอนเรียกชื่อหรือพิมพ์คำสั่ง ไม่แทรกแชทคุยเล่น
+          </p>
+          <a
+            href="https://line.me/R/ti/p/@ppen"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center bg-sage-dark hover:bg-forest text-white font-semibold text-[15px] sm:text-[16px] px-6 py-3 rounded-2xl shadow-xs transition-colors whitespace-nowrap shrink-0 w-full sm:w-auto"
+          >
+            เพิ่มเพื่อนพี่เพ็ญ (@ppen)
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. COMPACT PROOF BAND (DARK FOREST GREEN) ==================== -->
+    <section id="proof-band" class="bg-forest text-[#fffdf9] py-14 sm:py-18 border-b border-forest-deep scroll-mt-16">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-8">
+
+        <div class="max-w-3xl space-y-2">
+          <span class="inline-block text-[14px] font-semibold text-honey bg-white/10 border border-honey/35 px-3.5 py-1 rounded-full">
+            หน้าตาในแอป
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#fffdf9] leading-snug">
+            ออกแบบมาเพื่อครัวไทยโดยเฉพาะ
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+          <!-- Left Column: Compact LINE Web App Preview -->
+          <div class="lg:col-span-5">
+            <div class="bg-[#1e3120] rounded-[30px] border border-white/15 p-4 sm:p-5 shadow-warm space-y-4 max-w-[400px] mx-auto">
+              <div class="flex items-center justify-between text-[14px]">
+                <span class="font-bold text-[#fffdf9]">🏠 เว็บแอปใน LINE · บ้านเรา</span>
+                <span class="text-honey font-semibold">ไม่ต้องโหลดแอป</span>
+              </div>
+
+              <!-- .app-tab-btn Toggle (CSS-only high contrast) -->
+              <div class="flex gap-2" role="tablist" aria-label="สลับดูหน้าเว็บแอป">
+                <button type="button" role="tab" aria-selected="true" data-app-tab="app-stats" class="app-tab-btn is-active">
+                  📊 สถิติ
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-app-tab="app-food" class="app-tab-btn">
+                  🧊 ของกิน
+                </button>
+              </div>
+
+              <!-- View 1: สถิติ (Default Active) -->
+              <div id="app-stats" class="app-panel space-y-3.5 fade-in-panel">
+                <div class="bg-warmwhite text-ink rounded-2xl p-4 space-y-1">
+                  <div class="text-[14px] text-ink-muted font-medium">เดือนนี้ช่วยของได้</div>
+                  <div class="text-3xl font-bold text-sage-dark">~฿160 <span class="text-[14px] font-normal text-ink-muted">(ประมาณ)</span></div>
+                  <div class="text-[14px] text-ink">กู้ของใกล้เสีย 5 อย่าง · ผักชี, ตะไคร้, เนื้อ...</div>
+                </div>
+
+                <div class="bg-warmwhite text-ink rounded-2xl p-4 space-y-2">
+                  <div class="text-[14px] font-bold text-ink">กราฟ 30 วัน (มูลค่าของในบ้านและการใช้)</div>
+                  <svg viewBox="0 0 300 98" class="w-full h-auto" role="img" aria-label="กราฟ 30 วัน แสดงมูลค่าของในบ้านและการใช้">
+                    <line x1="28" y1="15" x2="292" y2="15" stroke="#e2d9ca" stroke-width="1" />
+                    <line x1="28" y1="45" x2="292" y2="45" stroke="#e2d9ca" stroke-width="1" />
+                    <line x1="28" y1="74" x2="292" y2="74" stroke="#cfc5b4" stroke-width="1" />
+                    <text x="2" y="18" font-size="9" fill="#4e5c4e">฿10k</text>
+                    <text x="5" y="48" font-size="9" fill="#4e5c4e">฿5k</text>
+                    <text x="12" y="77" font-size="9" fill="#4e5c4e">฿0</text>
+                    <polyline fill="none" stroke="#3c5937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                      points="32,62 115,62 135,48 155,43 190,50 215,41 245,47 285,45" />
+                    <rect x="130" y="78" width="6" height="12" rx="1.5" fill="#55734f" />
+                    <rect x="142" y="83" width="6" height="7" rx="1.5" fill="#9a580a" />
+                    <rect x="160" y="76" width="6" height="14" rx="1.5" fill="#55734f" />
+                    <rect x="172" y="84" width="6" height="6" rx="1.5" fill="#9a580a" />
+                    <rect x="208" y="74" width="6" height="16" rx="1.5" fill="#55734f" />
+                    <rect x="225" y="81" width="6" height="9" rx="1.5" fill="#9a580a" />
+                    <rect x="248" y="86" width="6" height="4" rx="1.5" fill="#a63735" />
+                    <rect x="266" y="79" width="6" height="11" rx="1.5" fill="#55734f" />
+                  </svg>
+                </div>
+
+                <p class="text-[13px] text-[#dce8d9] leading-relaxed">
+                  ภาพตัวอย่างหน้าจอ (ตัวเลขประกอบ) · บ้านที่ทดลองใช้คุยในแชท LINE ราว 95% เปิดแอปเฉพาะตอนอยากดูภาพรวม
+                </p>
+              </div>
+
+              <!-- View 2: ของกิน -->
+              <div id="app-food" class="app-panel hidden space-y-3 fade-in-panel">
+                <div class="text-[14px] font-semibold text-[#dce8d9]">ของในบ้าน ~฿3,989 · พอกิน ~14 วัน</div>
+                <div class="flex flex-wrap gap-1.5 text-[12px] font-semibold">
+                  <span class="px-2.5 py-1 rounded-full bg-honey text-[#1d2e1b]">ทั้งหมด</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/10 text-[#fffdf9]">ตู้เย็น</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/10 text-[#fffdf9]">Chill</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/10 text-[#fffdf9]">ฟรีซ</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/10 text-[#fffdf9]">นอกตู้</span>
+                </div>
+                <div class="space-y-2 text-[14px]">
+                  <div class="bg-warmwhite text-ink rounded-xl px-3.5 py-2.5 border-l-4 border-brick flex items-center justify-between">
+                    <span><strong>🥬 ผักบุ้ง</strong> <span class="text-ink-muted text-[13px]">ตู้เย็น</span></span>
+                    <span class="font-bold text-brick">หมดวันนี้</span>
+                  </div>
+                  <div class="bg-warmwhite text-ink rounded-xl px-3.5 py-2.5 border-l-4 border-ambermuted flex items-center justify-between">
+                    <span><strong>🐟 ปลาทู ×4</strong> <span class="text-ink-muted text-[13px]">ตู้เย็น</span></span>
+                    <span class="font-bold text-ambermuted">อีก 1 วัน</span>
+                  </div>
+                  <div class="bg-warmwhite text-ink rounded-xl px-3.5 py-2.5 border-l-4 border-sage-dark flex items-center justify-between">
+                    <span><strong>🥩 หมูสับ 2 แพ็ค</strong> <span class="text-ink-muted text-[13px]">ฟรีซ</span></span>
+                    <span class="font-bold text-sage-dark">อีก 85 วัน</span>
+                  </div>
+                  <div class="bg-warmwhite text-ink rounded-xl px-3.5 py-2.5 border-l-4 border-sage-dark flex items-center justify-between">
+                    <span><strong>🧄 กระเทียม</strong> <span class="text-ink-muted text-[13px]">นอกตู้</span></span>
+                    <span class="font-bold text-sage-dark">อีก 45 วัน</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 4 High-Contrast Proof Cards -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white/10 border border-white/15 rounded-3xl p-5 sm:p-6 space-y-2">
+              <div class="text-2xl font-bold text-honey">370+ วัตถุดิบครัวไทย</div>
+              <p class="text-[15px] text-[#dce8d9] leading-relaxed">
+                แยกวันหมดอายุตามช่องเก็บ (ตู้เย็น / Chill / ฟรีซ / นอกตู้) และอากาศเมืองไทย
+              </p>
+            </div>
+
+            <div class="bg-white/10 border border-white/15 rounded-3xl p-5 sm:p-6 space-y-2">
+              <div class="text-2xl font-bold text-honey">196 เมนู + สอนสูตรบ้านเรา</div>
+              <p class="text-[15px] text-[#dce8d9] leading-relaxed">
+                พิมพ์บอกเพิ่มเองได้ เช่น <em>“พี่เพ็ญ เพิ่มเมนู ลูกชิ้นหมูสับคั่วพริกเกลือ”</em>
+              </p>
+            </div>
+
+            <div class="bg-white/10 border border-white/15 rounded-3xl p-5 sm:p-6 space-y-2">
+              <div class="text-xl font-bold text-honey">🧂 เครื่องปรุงเช็กแค่ มี/หมด</div>
+              <p class="text-[15px] text-[#dce8d9] leading-relaxed">
+                ไม่ต้องจดว่าใช้น้ำปลาไปกี่ช้อน แต่โผล่เตือนให้ทันทีตอนเช็กเมนู
+              </p>
+            </div>
+
+            <div class="bg-white/10 border border-white/15 rounded-3xl p-5 sm:p-6 space-y-2">
+              <div class="text-xl font-bold text-honey">🧹 โบนัส: เวรงานบ้าน</div>
+              <p class="text-[15px] text-[#dce8d9] leading-relaxed">
+                ช่วยจัดเวรและทักเตือนแทนพี่น้อง (การเตือนงานบ้านปิดไว้ก่อน เปิดเองได้ในแอป)
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TRUST & STORY (#backstory) ==================== -->
+    <section id="backstory" class="py-14 sm:py-18 bg-linen border-b border-hairline scroll-mt-16">
+      <div class="max-w-[920px] mx-auto px-4 sm:px-6 space-y-6">
+
+        <!-- Editorial Postcard / Letter Card -->
+        <article class="bg-warmwhite rounded-[30px] border border-hairline shadow-warm p-6 sm:p-10 relative">
+          <div class="hidden sm:block absolute top-4 right-8 font-serif text-8xl leading-none text-terra/15 select-none" aria-hidden="true">“</div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 mb-5 border-b border-hairline">
+            <img src="phi-phen-avatar.jpg" alt="พี่เพ็ญ" data-avatar="phiphen" class="w-14 h-14 rounded-full object-cover border-2 border-sage-soft bg-sage-soft shrink-0" />
+            <div>
+              <span class="inline-block text-[14px] font-semibold text-terra bg-terra-soft px-3.5 py-1 rounded-full mb-1">
+                ที่มาของพี่เพ็ญ · Baha Studio
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-ink leading-snug">
+                ที่มาของพี่เพ็ญ และทำไมถึงเปิดให้ใช้ฟรี
+              </h2>
+            </div>
+          </div>
+
+          <div class="space-y-4 text-[16px] text-ink-muted leading-[1.8]">
+            <p>
+              จุดเริ่มต้นของพี่เพ็ญมาจากตู้เย็นที่บ้านผมเองครับ คุณพ่อกับคุณแม่ชอบซื้อวัตถุดิบใหม่ๆ มาตุนเวลาคิดเมนูออก แต่หลายครั้งยังไม่ได้วางแผนว่าจะทำเมื่อไหร่ สุดท้ายของก็ถูกเก็บลืมไว้จนเสียและต้องเอาไปทิ้งบ่อยมาก
+            </p>
+            <p>
+              ผมเลยลองสร้างผู้ช่วย AI ในกลุ่ม LINE บ้านให้คุณแม่กับพี่สาวพิมพ์คุยได้ง่ายๆ ปรากฏว่าคุณแม่สนุกกับการคุยกับบอทและชอบคิดเมนูใหม่ๆ เพื่อกู้ของที่ใกล้หมดอายุ พี่สาวเองก็ชอบมากเลยชวนว่าน่าจะเปิดให้บ้านอื่นลองใช้ดู พอลองศึกษาเพิ่มก็พบว่าในไทยมีขยะอาหารจากครัวเรือนเยอะมากจริงๆ เราไม่ได้เจอปัญหานี้อยู่บ้านเดียว
+            </p>
+            <p class="bg-sage-soft/80 border border-sage/25 rounded-2xl p-4 text-ink">
+              <strong class="text-sage-dark">เหตุผลที่เปิดให้ใช้ฟรีตอนนี้:</strong> ใช้งานฟรีตลอดช่วง Pilot · ไม่มีค่าใช้จ่าย และไม่มีการหักเงินอัตโนมัติ เพื่อรับฟังฟีดแบ็กจากบ้านที่ใช้งานจริงมาปรับปรุงให้ดีขึ้น และขอเล่าตรงๆ ว่าในอนาคตเมื่อระบบลงตัวแล้ว จะเก็บค่าบริการในราคาที่เหมาะสมเพื่อให้ดูแลระบบต่อไปได้ยาวๆ ครับ
+            </p>
+          </div>
+
+          <div class="mt-5 text-right font-hand text-xl font-semibold text-terra">
+            — สืบสกุล · Baha Studio
+          </div>
+        </article>
+
+        <!-- Compact Thailand Food Waste Strip -->
+        <div class="bg-forest text-[#fffdf9] rounded-3xl p-5 sm:p-6 shadow-card">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+              <div class="text-2xl sm:text-3xl font-bold text-honey">~10 ล้านตัน/ปี</div>
+              <div class="text-[14px] text-[#dce8d9] mt-0.5">ขยะอาหารทั้งประเทศ</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+              <div class="text-2xl sm:text-3xl font-bold text-honey">~154 กก./คน/ปี</div>
+              <div class="text-[14px] text-[#dce8d9] mt-0.5">เฉลี่ยต่อคน</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+              <div class="text-2xl sm:text-3xl font-bold text-honey">ราว 40%</div>
+              <div class="text-[14px] text-[#dce8d9] mt-0.5">ยังกินได้ (~4 ล้านตัน/ปี)</div>
+            </div>
+          </div>
+          <p class="text-[12px] text-[#dce8d9] mt-3 leading-snug">ที่มา: ข้อมูลกรมควบคุมมลพิษ ปี 2024 อ้างใน <a href="https://www.bangkokbiznews.com/sustainability/environment/1248591" target="_blank" rel="noopener noreferrer" class="underline hover:text-honey">กรุงเทพธุรกิจ (ส.ค. 2026)</a> · ค่าเฉลี่ยต่อคนจาก <a href="https://tdri.or.th/2026/03/food-waste-article/" target="_blank" rel="noopener noreferrer" class="underline hover:text-honey">TDRI (มี.ค. 2026)</a></p>
+        </div>
+
+        <!-- 3 Developer Promises Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-[15px]">
+          <div class="bg-warmwhite rounded-2xl p-4 border border-hairline shadow-card flex items-center gap-3">
+            <span class="text-xl shrink-0" aria-hidden="true">🔒</span>
+            <span class="font-semibold text-ink leading-snug">ไม่ขอเลขบัญชี / บัตรประชาชน / OTP</span>
+          </div>
+          <div class="bg-warmwhite rounded-2xl p-4 border border-hairline shadow-card flex items-center gap-3">
+            <span class="text-xl shrink-0" aria-hidden="true">💳</span>
+            <span class="font-semibold text-ink leading-snug">ไม่มีการหักเงินอัตโนมัติ</span>
+          </div>
+          <div class="bg-warmwhite rounded-2xl p-4 border border-hairline shadow-card flex items-center gap-3">
+            <span class="text-xl shrink-0" aria-hidden="true">💬</span>
+            <span class="font-semibold text-ink leading-snug">รับฟังทุกฟีดแบ็กจากบ้านที่ทดลองใช้</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. QUALIFY & START (#how-to-start) ==================== -->
+    <section id="how-to-start" class="py-14 sm:py-18 bg-warmwhite border-b border-hairline scroll-mt-16">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-8">
+
+        <div class="max-w-3xl space-y-2">
+          <span class="inline-block text-[14px] font-semibold text-sage-dark bg-sage-soft border border-sage/25 px-3.5 py-1 rounded-full">
+            เริ่มใช้งานใน 2 นาที
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink leading-snug">
+            เหมาะกับบ้านคุณไหม และเริ่มใช้ใน 4 ขั้นตอน
+          </h2>
+        </div>
+
+        <!-- Compact Fit Checklist Banner -->
+        <div class="bg-sage-soft/80 border-2 border-sage/30 rounded-3xl p-5 sm:p-6 space-y-3">
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-[15px] sm:text-[16px] font-bold text-ink">
+            <span>✅ สมาชิก 2 คนขึ้นไป</span>
+            <span>✅ ทำกับข้าวหรือซื้อของสด/กับข้าวเข้าบ้านสัปดาห์ละ 3+ ครั้ง</span>
+            <span>✅ มีกลุ่ม LINE ครอบครัวอยู่แล้ว</span>
+          </div>
+          <p class="text-[14px] sm:text-[15px] text-ink-muted">
+            เพื่อเก็บโควตาช่วงทดลองใช้ฟรีไว้ให้บ้านที่ได้ใช้จริง หากบ้านคุณตรงตามนี้ กดเพิ่มเพื่อนและเริ่มได้เลยค่ะ
+          </p>
+        </div>
+
+        <!-- 4 Onboarding Step Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-cream rounded-3xl p-5 border border-hairline shadow-card">
+            <div class="w-9 h-9 rounded-full bg-sage-dark text-white font-bold text-[16px] flex items-center justify-center mb-3">①</div>
+            <h3 class="font-bold text-[17px] text-ink mb-1">เพิ่มเพื่อน @ppen</h3>
+            <p class="text-[15px] text-ink-muted">กดปุ่มเพิ่มเพื่อนพี่เพ็ญบน LINE หรือสแกน QR Code</p>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-5 border border-hairline shadow-card">
+            <div class="w-9 h-9 rounded-full bg-sage-dark text-white font-bold text-[16px] flex items-center justify-center mb-3">②</div>
+            <h3 class="font-bold text-[17px] text-ink mb-1">ดึงเข้ากลุ่ม LINE บ้าน</h3>
+            <p class="text-[15px] text-ink-muted">เชิญเข้ากลุ่มครอบครัว แฟน หรือเพื่อนร่วมบ้านที่มีอยู่แล้ว</p>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-5 border border-hairline shadow-card">
+            <div class="w-9 h-9 rounded-full bg-sage-dark text-white font-bold text-[16px] flex items-center justify-center mb-3">③</div>
+            <h3 class="font-bold text-[17px] text-ink mb-1">แตะ “🏠 สมัครใช้งาน”</h3>
+            <p class="text-[15px] text-ink-muted">หรือพิมพ์ “สมัคร” ตั้งชื่อบ้านและยอมรับประกาศ PDPA</p>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-5 border border-hairline shadow-card">
+            <div class="w-9 h-9 rounded-full bg-sage-dark text-white font-bold text-[16px] flex items-center justify-center mb-3">④</div>
+            <h3 class="font-bold text-[17px] text-ink mb-1">ติ๊กของที่มีอยู่ในตู้เย็น</h3>
+            <p class="text-[15px] text-ink-muted">เลือกจากรายการพื้นฐาน ใช้เวลาไม่กี่นาทีก็พร้อมคุยเลย</p>
+          </div>
+        </div>
+
+        <!-- Service & price (for shop registration) -->
+        <div id="service-price" class="bg-warmwhite rounded-3xl border border-hairline shadow-card p-5 sm:p-6 scroll-mt-16">
+          <h3 class="text-xl font-bold text-ink">บริการและราคา</h3>
+          <dl class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-[15px]">
+            <div><dt class="font-bold text-ink">บริการ</dt><dd class="text-ink-muted">ผู้ช่วยดูแลตู้เย็น รายการซื้อของ และคิดเมนู ในกลุ่ม LINE ของบ้าน (บริการออนไลน์ ไม่มีสินค้าจัดส่ง)</dd></div>
+            <div><dt class="font-bold text-ink">ราคา</dt><dd class="text-ink-muted">ใช้ฟรีช่วงทดลอง (Pilot) ถึง 31 ม.ค. 2027 · ยังไม่มีแพ็กเกจเสียเงิน</dd></div>
+            <div><dt class="font-bold text-ink">วิธีสมัคร</dt><dd class="text-ink-muted">เพิ่มเพื่อน @ppen ชวนเข้ากลุ่ม LINE บ้าน แล้วแตะ “🏠 สมัครใช้งาน”</dd></div>
+            <div><dt class="font-bold text-ink">การชำระเงิน</dt><dd class="text-ink-muted">ช่วงทดลองไม่มีการเก็บเงินและไม่มีการหักเงินอัตโนมัติ หากเปิดแพ็กเกจเสียเงินในอนาคต จะแจ้งราคาในกลุ่มล่วงหน้า และให้บ้านเลือกเองก่อนเสมอ</dd></div>
+            <div><dt class="font-bold text-ink">การให้บริการ</dt><dd class="text-ink-muted">ใช้งานผ่าน LINE ได้ทันทีหลังสมัครและกดยอมรับประกาศความเป็นส่วนตัว</dd></div>
+            <div><dt class="font-bold text-ink">เงื่อนไข</dt><dd class="text-ink-muted"><button type="button" data-open-terms class="underline text-sage-dark hover:text-terra">ข้อกำหนดการใช้งาน</button> · <button type="button" data-open-pdpa class="underline text-sage-dark hover:text-terra">ประกาศความเป็นส่วนตัว</button></dd></div>
+          </dl>
+        </div>
+
+        <!-- Compact 2-Line Transparent Pilot Note -->
+        <div class="bg-cream rounded-2xl border border-hairline px-5 py-4 text-[14px] sm:text-[15px] text-ink-muted leading-relaxed">
+          🟢 <strong class="text-ink">สถานะ:</strong> เปิดใช้งานจริงช่วงทดลองใช้ฟรี (Pilot) รับจำนวนจำกัด หากสิทธิ์เต็มจะเข้าคิว Waitlist และพี่เพ็ญจะทักแจ้งในกลุ่มเมื่อมีที่ว่าง · ไม่ต้องโหลดแอป และยังไม่มีค่าใช้จ่าย
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 6. FAQ + PDPA + FINAL CTA ==================== -->
+    <section id="faq" class="py-14 sm:py-18 bg-cream border-b border-hairline scroll-mt-16">
+      <div class="max-w-[920px] mx-auto px-4 sm:px-6 space-y-8">
+
+        <div>
+          <span class="inline-block text-[14px] font-semibold text-terra bg-terra-soft border border-terra/20 px-3.5 py-1 rounded-full mb-2">
+            คำถามที่พบบ่อย
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink leading-snug">
+            ข้อสงสัยก่อนชวนพี่เพ็ญเข้ากลุ่มบ้าน
+          </h2>
+        </div>
+
+        <!-- 5-Item Accordion FAQ -->
+        <div class="space-y-3">
+
+          <!-- Q1 -->
+          <div class="bg-warmwhite rounded-2xl border border-hairline overflow-hidden shadow-card">
+            <button type="button" class="faq-btn w-full text-left px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-bold text-[16px] sm:text-[17px] text-ink hover:bg-cream/70 transition-colors" aria-expanded="false" aria-controls="faq-1">
+              <span>1. ฟรีจริงไหม ต้องให้ข้อมูลอะไรบ้าง?</span>
+              <svg class="faq-chevron w-5 h-5 text-sage-dark shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="faq-1" class="faq-panel hidden px-5 sm:px-6 pb-5 pt-3 border-t border-hairline text-[15px] sm:text-[16px] text-ink-muted leading-relaxed">
+              ฟรีจริงค่ะ พี่เพ็ญพัฒนาโดยคนไทย (Baha Studio) ใช้งานฟรีตลอดช่วง Pilot ไม่มีค่าใช้จ่าย ไม่มีการหักเงินอัตโนมัติ และไม่เคยขอเลขบัญชี บัตรประชาชน หรือรหัส OTP ค่ะ
+            </div>
+          </div>
+
+          <!-- Q2 (2 High-Contrast Color Boxes) -->
+          <div class="bg-warmwhite rounded-2xl border border-hairline overflow-hidden shadow-card">
+            <button type="button" class="faq-btn w-full text-left px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-bold text-[16px] sm:text-[17px] text-ink hover:bg-cream/70 transition-colors" aria-expanded="true" aria-controls="faq-2">
+              <span>2. พี่เพ็ญอยู่ในกลุ่ม LINE บ้าน จะแอบอ่านแชทส่วนตัวไหม? เก็บข้อมูลอะไรและไม่เก็บอะไรบ้าง?</span>
+              <svg class="faq-chevron w-5 h-5 text-sage-dark shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="faq-2" class="faq-panel px-5 sm:px-6 pb-6 pt-4 border-t border-hairline space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Soft Sage Box: Collected -->
+                <div class="bg-sage-soft border border-sage/30 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                  <div class="font-bold text-[15px] sm:text-[16px] text-sage-dark">
+                    ✅ ข้อมูลที่พี่เพ็ญเก็บ
+                  </div>
+                  <ul class="space-y-2 text-[14px] sm:text-[15px] text-ink leading-relaxed list-disc pl-5 marker:text-sage-dark">
+                    <li><strong>ข้อมูลพื้นฐานจาก LINE:</strong> รหัสกลุ่ม, รหัสผู้ใช้ และชื่อที่แสดงใน LINE</li>
+                    <li><strong>ข้อมูลครัวของบ้าน:</strong> รายการของในตู้, วันหมดอายุ, ลิสต์ซื้อของ, สูตรประจำบ้าน, ประวัติการใช้-ทิ้ง, เวรงานบ้าน (ถ้าเปิดใช้) และการตั้งค่าเวลาเตือน</li>
+                    <li><strong>ข้อความดิบเฉพาะข้อความที่เรียกพี่เพ็ญหรือพิมพ์คำสั่ง:</strong> เพื่อให้ AI แปลงคำสั่งได้ถูกต้อง</li>
+                  </ul>
+                </div>
+
+                <!-- Warm Terracotta-Tinted Cream Box: NOT Collected -->
+                <div class="bg-terra-soft border border-terra/30 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                  <div class="font-bold text-[15px] sm:text-[16px] text-terra-dark">
+                    ❌ ข้อมูลที่พี่เพ็ญ “ไม่เก็บ” และไม่เคยขอ
+                  </div>
+                  <ul class="space-y-2 text-[14px] sm:text-[15px] text-ink leading-relaxed list-disc pl-5 marker:text-terra">
+                    <li><strong>แชทคุยเล่นส่วนตัวในกลุ่มบ้าน:</strong> ข้อความทั่วไปที่ไม่ได้เรียกพี่เพ็ญ รวมถึงรูปภาพ สติ๊กเกอร์ และไฟล์เสียง ระบบตัดทิ้งทันทีโดยไม่บันทึกและไม่ส่งต่อให้ AI</li>
+                    <li><strong>ข้อมูลอ่อนไหว:</strong> ไม่ขอและไม่เก็บเลขบัตรประชาชน, เลขบัญชีธนาคาร, บัตรเครดิต, รหัสผ่าน, OTP, เบอร์โทร หรือที่อยู่บ้าน</li>
+                    <li><strong>ไม่มีโฆษณา ไม่ขายข้อมูล:</strong> แอดมินสั่งลบข้อมูลทั้งบ้านได้เองทุกเมื่อ</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div>
+                <button type="button" data-open-pdpa class="inline-flex items-center gap-1.5 text-[14px] sm:text-[15px] font-semibold text-sage-dark underline hover:text-terra transition-colors">
+                  <span>📄 อ่านประกาศความเป็นส่วนตัว (PDPA) ฉบับเต็ม 13 ข้อ</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="bg-warmwhite rounded-2xl border border-hairline overflow-hidden shadow-card">
+            <button type="button" class="faq-btn w-full text-left px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-bold text-[16px] sm:text-[17px] text-ink hover:bg-cream/70 transition-colors" aria-expanded="false" aria-controls="faq-3">
+              <span>3. ถ้าคนในบ้านไม่ค่อยช่วยพิมพ์ ฉันใช้คนเดียวจะคุ้มไหม?</span>
+              <svg class="faq-chevron w-5 h-5 text-sage-dark shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="faq-3" class="faq-panel hidden px-5 sm:px-6 pb-5 pt-3 border-t border-hairline text-[15px] sm:text-[16px] text-ink-muted leading-relaxed">
+              คุ้มมากค่ะ เพราะจดเข้าตู้แค่พิมพ์รวดเดียว ขาออกตอนทำกับข้าวเสร็จก็แค่จิ้มปุ่ม ✅ ทีเดียวไม่ต้องพิมพ์ และตอนอยู่ตลาดก็ถามเช็กของได้ทันทีกันซื้อซ้ำ พอคนในบ้านเห็นพี่เพ็ญเตือนในกลุ่ม หลายคนก็เริ่มเข้ามาช่วยดูด้วยเองค่ะ
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="bg-warmwhite rounded-2xl border border-hairline overflow-hidden shadow-card">
+            <button type="button" class="faq-btn w-full text-left px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-bold text-[16px] sm:text-[17px] text-ink hover:bg-cream/70 transition-colors" aria-expanded="false" aria-controls="faq-4">
+              <span>4. ถ้าลืมอัปเดตไป 2–3 วัน ระบบจะรวนหรือเตือนมั่วไหม?</span>
+              <svg class="faq-chevron w-5 h-5 text-sage-dark shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="faq-4" class="faq-panel hidden px-5 sm:px-6 pb-5 pt-3 border-t border-hairline text-[15px] sm:text-[16px] text-ink-muted leading-relaxed">
+              ไม่รวนค่ะ แค่พิมพ์ “ตู้เย็น” แล้วไล่แตะ ✅ สำหรับของที่ใช้แล้ว หรือแตะป้ายวันแล้วเลือกต่ออีก 3, 5 หรือ 7 วันสำหรับของที่ยังดีอยู่ ใช้เวลาไม่กี่วินาทีตู้ก็กลับมาตรงแล้วค่ะ
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="bg-warmwhite rounded-2xl border border-hairline overflow-hidden shadow-card">
+            <button type="button" class="faq-btn w-full text-left px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-bold text-[16px] sm:text-[17px] text-ink hover:bg-cream/70 transition-colors" aria-expanded="false" aria-controls="faq-5">
+              <span>5. ต้องโหลดแอปเพิ่มหรือตั้งค่ายากไหม? พ่อแม่จะใช้เป็นหรือเปล่า?</span>
+              <svg class="faq-chevron w-5 h-5 text-sage-dark shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="faq-5" class="faq-panel hidden px-5 sm:px-6 pb-5 pt-3 border-t border-hairline text-[15px] sm:text-[16px] text-ink-muted leading-relaxed">
+              ไม่ต้องโหลดแอปเพิ่มเลยค่ะ ใช้งานในกลุ่ม LINE เดิมที่พ่อแม่คุ้นเคยอยู่แล้ว แค่พิมพ์บอกเหมือนคุยกันตามปกติ หรือแตะปุ่ม ✅ ไม่ต้องจำคำสั่งยากๆ ค่ะ
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 1-Line PDPA Bar -->
+        <div id="pdpa" class="bg-warmwhite rounded-3xl border border-hairline p-5 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 scroll-mt-20">
+          <p class="text-[15px] font-semibold text-ink leading-relaxed">
+            🔒 ข้อมูลแยกเป็นรายบ้าน · ไม่มีโฆษณา ไม่ขายข้อมูล · แอดมินลบข้อมูลทั้งบ้านได้เอง
+          </p>
+          <button
+            type="button"
+            data-open-pdpa
+            class="inline-flex items-center justify-center gap-2 bg-cream hover:bg-sage-soft text-ink font-semibold text-[15px] px-5 py-3 rounded-2xl border-2 border-hairline hover:border-sage/40 transition-colors shrink-0 whitespace-nowrap"
+          >
+            <span aria-hidden="true">📄</span>
+            <span>อ่านประกาศความเป็นส่วนตัว (PDPA) ฉบับเต็ม 13 ข้อ</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== FINAL CTA BAND (DEEP FOREST GREEN) ==================== -->
+    <section id="final-cta" class="bg-forest text-[#fffdf9] py-14 sm:py-18">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+
+          <div class="md:col-span-7 text-center md:text-left space-y-4">
+            <img src="phi-phen-avatar.jpg" alt="พี่เพ็ญ" data-avatar="phiphen" class="w-16 h-16 rounded-full object-cover mx-auto md:mx-0 border-4 border-honey shadow-md bg-sage-soft" />
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#fffdf9] leading-snug">
+              ลองให้พี่เพ็ญช่วยดูแลตู้เย็นบ้านคุณดูนะคะ
+            </h2>
+            <p class="text-[16px] text-[#dce8d9] max-w-xl mx-auto md:mx-0 leading-relaxed">
+              เพิ่มเพื่อน ดึงเข้ากลุ่ม LINE บ้าน แล้วลองพิมพ์บอกพี่เพ็ญดูได้เลยค่ะ ใช้งานฟรีตลอดช่วง Pilot · ไม่มีค่าใช้จ่าย และไม่มีการหักเงินอัตโนมัติ
+            </p>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3">
+              <a
+                href="https://line.me/R/ti/p/@ppen"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 bg-honey hover:bg-[#f8d794] text-[#1d2e1b] font-bold text-[17px] px-8 py-4 rounded-2xl shadow-warm transition-colors"
+              >
+                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 5.82 2 10.5c0 2.9 1.72 5.46 4.38 7.02-.14.52-.5 1.88-.57 2.18-.09.38.14.37.3.27.12-.08 1.97-1.34 2.77-1.88.99.27 2.04.41 3.12.41 5.52 0 10-3.82 10-8.5S17.52 2 12 2z"/>
+                </svg>
+                <span>เพิ่มเพื่อนพี่เพ็ญ (@ppen)</span>
+              </a>
+
+              <button
+                type="button"
+                data-copy-line-id
+                class="inline-flex items-center justify-center gap-2 bg-white/12 hover:bg-white/22 text-[#fffdf9] font-semibold text-[15px] px-5 py-4 rounded-2xl border border-white/30 transition-colors"
+              >
+                <span aria-hidden="true">📋</span>
+                <span>คัดลอกไอดี @ppen</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Desktop QR Code Card -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center bg-warmwhite text-ink rounded-3xl border border-hairline p-6 text-center shadow-warm">
+            <div class="bg-white p-3.5 rounded-2xl border border-hairline shadow-xs mb-3.5">
+              <div id="footer-qr-box" class="w-[196px] h-[196px] flex items-center justify-center">
+                <img
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://line.me/R/ti/p/@ppen"
+                  alt="QR Code เพิ่มเพื่อนพี่เพ็ญ @ppen"
+                  data-qr-img="ppen"
+                  class="w-[196px] h-[196px] object-contain rounded-lg"
+                />
+              </div>
+            </div>
+            <p class="text-[15px] font-bold text-ink">สแกนด้วยแอป LINE บนมือถือ</p>
+            <p class="text-[14px] text-ink-muted mt-0.5">LINE OA: @ppen</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 4-COLUMN BUSINESS FOOTER (pb-24 md:pb-12) ==================== -->
+  <footer class="bg-forest-deep text-[#dce8d9] pt-14 pb-24 md:pb-12 border-t border-white/10">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/15">
+
+        <!-- Col 1: Brand & Baha Studio -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="phi-phen-avatar.jpg" alt="พี่เพ็ญ" data-avatar="phiphen" class="w-11 h-11 rounded-full object-cover border-2 border-honey bg-sage-soft shrink-0" />
+            <div>
+              <div class="text-xl font-bold text-[#fffdf9] leading-tight">พี่เพ็ญ</div>
+              <div class="text-[13px] text-[#dce8d9]">@ppen · ผู้ช่วยตู้เย็นใน LINE</div>
+            </div>
+          </div>
+          <p class="text-[14px] text-[#dce8d9] leading-relaxed">
+            ผู้ช่วยดูแลตู้เย็นและคิดเมนูในกลุ่ม LINE บ้าน แค่พิมพ์บอก ไม่ต้องโหลดแอป
+          </p>
+          <div class="inline-flex items-center bg-white/10 border border-honey/40 text-honey text-[13px] font-bold px-3.5 py-1.5 rounded-full">
+            พัฒนาโดย Baha Studio
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div class="space-y-3">
+          <h3 class="text-[15px] font-bold text-[#fffdf9]">เมนูลัด</h3>
+          <ul class="space-y-2 text-[14px]">
+            <li><a href="#food-loop" class="hover:text-honey transition-colors">วงจรดูแลตู้เย็น</a></li>
+            <li><a href="#proof-band" class="hover:text-honey transition-colors">หน้าตาในแอป</a></li>
+            <li><a href="#backstory" class="hover:text-honey transition-colors">ที่มาของพี่เพ็ญ</a></li>
+            <li><a href="#how-to-start" class="hover:text-honey transition-colors">วิธีเริ่มใช้</a></li>
+            <li><a href="#faq" class="hover:text-honey transition-colors">คำถามที่พบบ่อย</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Transparency -->
+        <div class="space-y-3">
+          <h3 class="text-[15px] font-bold text-[#fffdf9]">ความโปร่งใส</h3>
+          <ul class="space-y-2.5 text-[14px]">
+            <li><button type="button" data-open-pdpa class="hover:text-honey transition-colors text-left underline">ประกาศความเป็นส่วนตัว (PDPA 13 ข้อ)</button></li>
+            <li><button type="button" data-open-terms class="hover:text-honey transition-colors text-left underline">ข้อกำหนดการใช้งาน</button></li>
+            <li><a href="#service-price" class="hover:text-honey transition-colors underline">บริการและราคา</a></li>
+            <li><span>สถานะ: ช่วงทดลองใช้ฟรี (Pilot)</span></li>
+            <li><span>ไม่มีโฆษณา และไม่ขายข้อมูล</span></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact -->
+        <div class="space-y-3">
+          <h3 class="text-[15px] font-bold text-[#fffdf9]">ช่องทางติดต่อ</h3>
+          <ul class="space-y-2.5 text-[14px]">
+            <li>LINE OA: <a href="https://line.me/R/ti/p/@ppen" target="_blank" rel="noopener noreferrer" class="text-honey font-semibold hover:underline">@ppen</a></li>
+            <li>อีเมล: <a href="mailto:suebsakul.baha@gmail.com" class="hover:text-honey transition-colors">suebsakul.baha@gmail.com</a></li>
+            <li>LINE ผู้ดูแล: <strong class="text-[#fffdf9]">suebsakulb</strong></li>
+            <li>ผู้ให้บริการ: Baha Studio (นายสืบสกุล บาฮา)</li>
+            <li>ที่อยู่: 1299/207 Casaville Ramkamhaeng-wongwaen 2 Klongsongtonnun Ladkrabang 10520</li>
+            <!-- After registration: add the line below and the DBD Registered logo -->
+            <!-- <li>ทะเบียนพาณิชย์เลขที่: ...</li> -->
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-[#dce8d9]/85">
+        <p>© 2026 Baha Studio · นายสืบสกุล บาฮา</p>
+        <p>ใช้งานฟรีตลอดช่วง Pilot · ไม่มีค่าใช้จ่าย และไม่มีการหักเงินอัตโนมัติ</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== STICKY MOBILE CTA BAR & DESKTOP FLOATING QR ==================== -->
+  <div
+    id="sticky-mobile-bar"
+    class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-warmwhite/95 backdrop-blur-md border-t border-hairline px-4 py-2.5 shadow-float transition-all duration-300 sticky-bar-hidden"
+  >
+    <div class="flex items-center justify-between gap-3 max-w-lg mx-auto">
+      <div class="flex items-center gap-2 min-w-0">
+        <img src="phi-phen-avatar.jpg" alt="พี่เพ็ญ" data-avatar="phiphen" class="w-8 h-8 rounded-full object-cover border border-hairline bg-sage-soft shrink-0" />
+        <span class="text-[14px] font-bold text-ink truncate">พี่เพ็ญ · ใช้ฟรีใน LINE</span>
+      </div>
+      <a
+        href="https://line.me/R/ti/p/@ppen"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-sage-dark hover:bg-forest text-white text-[14px] font-bold px-4 py-2 rounded-full shadow-xs whitespace-nowrap shrink-0 transition-colors"
+      >
+        เพิ่มเพื่อน @ppen
+      </a>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    id="floating-desktop-qr"
+    data-open-qr
+    class="hidden md:flex fixed bottom-6 right-6 z-30 items-center gap-2 bg-warmwhite hover:bg-sage-soft text-ink font-bold text-[15px] px-5 py-3.5 rounded-full border-2 border-sage-dark/40 shadow-float transition-all duration-300 sticky-bar-hidden"
+  >
+    <span aria-hidden="true">📱</span>
+    <span>สแกน QR เพิ่มเพื่อน @ppen</span>
+  </button>
+
+  <!-- ==================== DESKTOP QR MODAL ==================== -->
+  <div
+    id="qr-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qr-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-deep/65 backdrop-blur-xs"
+  >
+    <div class="bg-warmwhite rounded-[28px] border border-hairline shadow-2xl max-w-sm w-full overflow-hidden fade-in-panel">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-cream">
+        <h3 id="qr-modal-title" class="text-[18px] font-bold text-ink">สแกนเพิ่มเพื่อนพี่เพ็ญ (@ppen)</h3>
+        <button type="button" id="close-qr-btn" aria-label="ปิดหน้าต่าง" class="w-9 h-9 rounded-xl flex items-center justify-center text-ink-muted hover:bg-hairline/70 hover:text-ink text-lg">✕</button>
+      </div>
+      <div class="p-6 flex flex-col items-center text-center">
+        <div class="bg-white p-3.5 rounded-2xl border border-hairline shadow-xs mb-4">
+          <div id="modal-qr-box" class="w-[200px] h-[200px] flex items-center justify-center">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://line.me/R/ti/p/@ppen"
+              alt="QR Code เพิ่มเพื่อนพี่เพ็ญ @ppen"
+              data-qr-img="ppen"
+              class="w-[200px] h-[200px] object-contain rounded-lg"
+            />
+          </div>
+        </div>
+        <p class="text-[15px] font-bold text-ink">สแกนด้วยแอป LINE บนมือถือเพื่อเพิ่มเพื่อน @ppen</p>
+        <div class="mt-5 w-full space-y-2.5">
+          <button type="button" data-copy-line-id class="w-full py-3 rounded-2xl bg-sage-dark hover:bg-forest text-white font-semibold text-[15px] transition-colors">
+            📋 คัดลอกไอดี @ppen
+          </button>
+          <a href="https://line.me/R/ti/p/@ppen" target="_blank" rel="noopener noreferrer" class="block py-2 text-[14px] font-semibold text-sage-dark hover:underline">
+            เปิดลิงก์ LINE บนเครื่องนี้ →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL 13-SECTION THAI PDPA MODAL ==================== -->
+  <div
+    id="pdpa-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pdpa-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-deep/65 backdrop-blur-xs"
+  >
+    <div class="bg-warmwhite rounded-[28px] border border-hairline shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden fade-in-panel">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between gap-3 bg-cream">
+        <div>
+          <h3 id="pdpa-modal-title" class="text-[18px] sm:text-[20px] font-bold text-ink">📄 ประกาศความเป็นส่วนตัวและความยินยอม (PDPA) — พี่เพ็ญ</h3>
+          <p class="text-[13px] text-ink-muted">ฉบับโครงการนำร่อง (Pilot) เวอร์ชัน 1 · อัปเดตล่าสุด: 30 พ.ย. 2026</p>
+        </div>
+        <button type="button" id="close-pdpa-btn" aria-label="ปิดหน้าต่าง" class="w-9 h-9 rounded-xl flex items-center justify-center text-ink-muted hover:bg-hairline/70 hover:text-ink text-lg shrink-0">✕</button>
+      </div>
+
+      <div id="pdpa-full-content" class="p-6 overflow-y-auto custom-scroll space-y-4 text-[15px] text-ink-muted leading-relaxed">
+        <p class="text-ink">ประกาศฉบับนี้อธิบายว่า “พี่เพ็ญ” เก็บรวบรวมข้อมูลส่วนบุคคลใดบ้างในช่วงทดลองใช้งาน ใช้เพื่อวัตถุประสงค์ใด ใครสามารถเข้าถึงได้ และสิทธิ์ของคุณภายใต้พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) กรุณาอ่านให้เข้าใจก่อนที่พี่เพ็ญจะเริ่มทำงานในกลุ่ม LINE ของบ้านคุณ</p>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">1. ผู้รับผิดชอบและผู้ควบคุมข้อมูลของคุณ</h4>
+          <p class="mt-1">
+            พี่เพ็ญเป็นโครงการทดลองที่ดำเนินการโดย <strong>สืบสกุล บาฮา (“เด๋อ”)</strong> ซึ่งทำหน้าที่เป็นผู้ควบคุมข้อมูลส่วนบุคคล (Data Controller)
+          </p>
+          <p class="mt-1">
+            ช่องทางติดต่อสำหรับคำถามหรือคำขอเกี่ยวกับความเป็นส่วนตัว: <strong>suebsakul.baha@gmail.com</strong> หรือ LINE: <strong>suebsakulb</strong>
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">2. พี่เพ็ญคืออะไร และโครงการทดลองนี้เกี่ยวข้องกับอะไรบ้าง</h4>
+          <p class="mt-1">
+            พี่เพ็ญ คือผู้ช่วยประจำบ้านที่อยู่ในกลุ่ม LINE ของครอบครัว และในเว็บแอปที่เปิดผ่าน LINE ช่วยจดและเช็กของในตู้เย็น ลดปัญหาอาหารเหลือทิ้ง วางแผนมื้ออาหาร ทำรายการซื้อของ และช่วยแบ่งเวรงานบ้าน
+          </p>
+          <p class="mt-1">
+            โครงการนี้เป็นการทดลองใช้งานฟรีสำหรับครอบครัวที่ได้รับเชิญจำนวนจำกัด โดยมีวัตถุประสงค์เพื่อทดสอบว่าพี่เพ็ญมีประโยชน์ในการใช้งานจริงหรือไม่ และนำผลมาปรับปรุงให้ดียิ่งขึ้น
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">3. ข้อมูลที่เราเก็บรวบรวม</h4>
+          <ul class="list-disc pl-5 space-y-1 mt-1">
+            <li>
+              <strong>ข้อมูลจาก LINE:</strong> LINE User ID และชื่อที่แสดง (Display Name) ของคุณ รวมถึง Group ID ของกลุ่ม LINE บ้านคุณ และข้อความที่คุณส่งถึงพี่เพ็ญในกลุ่ม เพื่อให้พี่เพ็ญอ่านทำความเข้าใจและทำตามคำขอ (เช่น “ใช้ไข่ไป 2 ฟอง”)
+            </li>
+            <li>
+              <strong>ข้อมูลครัวเรือนที่คุณกรอก:</strong> รายการของในตู้เย็นและที่เก็บของ จำนวน วันหมดอายุ และตำแหน่งที่เก็บ • รายการซื้อของ สูตรอาหาร เวรงานบ้าน และการตั้งค่าบ้าน (เช่น ชื่อสมาชิกและคำที่ให้พี่เพ็ญใช้เรียกแต่ละคน) • ประวัติการทำรายการ (ใครเพิ่ม ใช้ ทิ้ง หรือย้ายของชิ้นใด และเมื่อไหร่)
+            </li>
+            <li>
+              <strong>ข้อมูลการใช้งาน (Usage Data):</strong> จำนวนครั้งและเวลาที่ทำรายการ (เช่น จำนวนข้อความที่ส่งถึงพี่เพ็ญ การเปิดดูเว็บแอป งานบ้านที่ทำเสร็จ) โดย<strong>ไม่จัดเก็บเนื้อหาข้อความแชทของคุณไว้ในบันทึกสถิติการใช้งานนี้</strong>
+            </li>
+            <li>
+              <strong>ข้อเสนอแนะ (เฉพาะกรณีที่คุณเข้าร่วมกลุ่มผู้ทดสอบ):</strong> ข้อความข้อเสนอแนะและภาพหน้าจอที่คุณส่งในกลุ่มดังกล่าว
+            </li>
+          </ul>
+          <div>
+            เราไม่ขอเก็บข้อมูลอ่อนไหว และขอความร่วมมือไม่ส่งข้อมูลอ่อนไหวให้พี่เพ็ญ เช่น ข้อมูลสุขภาพ เลขบัตรประจำตัวประชาชน หรือรายละเอียดบัญชีธนาคาร
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">4. วัตถุประสงค์ในการใช้ข้อมูลของคุณ</h4>
+          <ul class="list-disc pl-5 space-y-1 mt-1">
+            <li>เพื่อให้บริการพี่เพ็ญสำหรับบ้านของคุณ เช่น การตอบแชท การแจ้งเตือน แผนอาหารประจำสัปดาห์ และการใช้งานเว็บแอป</li>
+            <li>เพื่อวัดผลโครงการทดลอง เช่น ความถี่ในการใช้งานของครัวเรือน และปริมาณอาหารที่ถูกนำไปใช้หรือต้องทิ้ง</li>
+            <li>เพื่อแก้ไขปัญหาและปรับปรุงการทำงานของพี่เพ็ญ</li>
+            <li>เพื่อติดต่อสอบถามข้อเสนอแนะของคุณระหว่างช่วงทดลอง</li>
+          </ul>
+          <p class="mt-1">
+            เราไม่ขายข้อมูลของคุณ ไม่มีโฆษณา และไม่นำข้อมูลของคุณไปใช้เพื่อวัตถุประสงค์อื่นนอกเหนือจากโครงการทดลองพี่เพ็ญ
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">5. ฐานกฎหมายในการประมวลผลข้อมูล</h4>
+          <p class="mt-1">
+            เราประมวลผลข้อมูลของคุณโดยอาศัย<strong>ความยินยอมของคุณ</strong> และเนื่องจากมีความจำเป็นเพื่อให้บริการพี่เพ็ญตามที่บ้านของคุณร้องขอใช้งาน
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">6. ผู้ให้บริการภายนอกและการส่งข้อมูลไปต่างประเทศ</h4>
+          <p class="mt-1">พี่เพ็ญใช้บริการต่อไปนี้เพื่อให้ระบบทำงานได้:</p>
+          <ul class="list-disc pl-5 space-y-1 mt-1">
+            <li><strong>LINE (LY Corporation):</strong> ระบบรับ-ส่งข้อความ และ LINE Login</li>
+            <li><strong>Google:</strong> ใช้ Google Sheets และ Google Drive เพื่อจัดเก็บข้อมูลและสำรองข้อมูล, ใช้ Apps Script เพื่อประมวลผลการทำงานของพี่เพ็ญ และใช้ <strong>Gemini API</strong> เพื่อทำความเข้าใจและตอบกลับข้อความ โดยข้อความที่ส่งถึงพี่เพ็ญพร้อมข้อมูลครัวเรือนที่จำเป็นต่อการตอบคำถามจะถูกส่งไปยัง Gemini เพื่อสร้างคำตอบ</li>
+            <li><strong>OpenAI:</strong> บางช่วงพี่เพ็ญอาจใช้ <strong>OpenAI API</strong> แทน Gemini เพื่อทำความเข้าใจและตอบกลับข้อความ โดยส่งข้อมูลแบบเดียวกัน (ถ้า OpenAI ตอบไม่ได้ จะส่งต่อให้ Gemini แทน)</li>
+            <li><strong>GitHub Pages:</strong> ใช้โฮสต์หน้าเว็บแอป โดยไม่มีการจัดเก็บข้อมูลส่วนบุคคลไว้บนบริการนี้</li>
+          </ul>
+          <p class="mt-1">
+            ผู้ให้บริการเหล่านี้อาจประมวลผลข้อมูลบนเซิร์ฟเวอร์ที่ตั้งอยู่นอกประเทศไทย โดยเราจะส่งเฉพาะข้อมูลที่จำเป็นต่อการทำงานของพี่เพ็ญเท่านั้น
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">7. ใครสามารถมองเห็นข้อมูลของคุณได้บ้าง</h4>
+          <ul class="list-disc pl-5 space-y-1 mt-1">
+            <li><strong>สมาชิกในกลุ่มบ้านของคุณตามสิทธิ์ที่ได้รับ:</strong> แอดมิน (Admin) และผู้แก้ไข (Editor) สามารถดูและแก้ไขข้อมูลได้ ส่วนผู้ดู (Viewer) สามารถดูข้อมูลได้เท่านั้น</li>
+            <li><strong>คุณเด๋อ ในฐานะผู้ดูแลระบบ:</strong> เพื่อการให้บริการ ช่วยเหลือ แก้ไขปัญหา และวัดผลโครงการทดลอง</li>
+            <li><strong>ครอบครัวอื่นในโครงการทดลองไม่สามารถมองเห็นข้อมูลของบ้านคุณได้</strong></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">8. ระยะเวลาในการจัดเก็บข้อมูล</h4>
+          <ul class="list-disc pl-5 space-y-1 mt-1">
+            <li>จัดเก็บตลอดระยะเวลาโครงการทดลอง และเก็บไว้ต่อไม่เกิน <strong>30 วัน</strong> หลังสิ้นสุดโครงการหรือหลังบ้านคุณออกจากการทดลอง เว้นแต่คุณจะแจ้งให้ลบเร็วกว่านั้น</li>
+            <li>ไฟล์สำรองข้อมูลรายวัน (Daily backups) จะถูกเก็บไว้ <strong>14 วัน</strong> แล้วลบออกโดยอัตโนมัติ</li>
+            <li>หากคุณเลือกใช้งานพี่เพ็ญต่อหลังจบโครงการทดลอง เราจะแจ้งให้คุณทราบหากมีการเปลี่ยนแปลงเงื่อนไขนี้ก่อนเสมอ</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">9. วิธีการปกป้องข้อมูลของคุณ</h4>
+          <ul class="list-disc pl-5 space-y-1 mt-1">
+            <li>ข้อมูลถูกจัดเก็บใน Google Sheets และโฟลเดอร์ Google Drive ส่วนตัวที่ไม่ได้เปิดแชร์เป็นสาธารณะ</li>
+            <li>มีเพียงคุณเด๋อเท่านั้นที่มีสิทธิ์เข้าถึงในฐานะผู้ดูแลระบบ และระบบจะตรวจสอบสิทธิ์การเข้าถึงของแต่ละบ้านในทุกการทำรายการ</li>
+            <li>มีการสำรองข้อมูลทุกวันเพื่อป้องกันข้อมูลสูญหายโดยไม่ตั้งใจ</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">10. สิทธิ์ของคุณภายใต้กฎหมาย PDPA</h4>
+          <p class="mt-1">ภายใต้ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 คุณสามารถ:</p>
+          <ul class="list-disc pl-5 space-y-1 mt-1">
+            <li>ขอทราบว่าเราเก็บข้อมูลใดของคุณไว้บ้าง และขอรับสำเนาข้อมูล</li>
+            <li>ขอให้แก้ไขข้อมูลที่ไม่ถูกต้องให้เป็นปัจจุบัน</li>
+            <li>ขอให้ลบข้อมูลของคุณ หรือลบข้อมูลทั้งหมดของบ้านคุณ</li>
+            <li>ถอนความยินยอมได้ทุกเมื่อ โดยพี่เพ็ญจะหยุดทำงานในกลุ่มของคุณ และข้อมูลจะถูกลบเมื่อคุณแจ้งความประสงค์</li>
+            <li>คัดค้าน หรือขอให้จำกัดการใช้ข้อมูลของคุณ</li>
+            <li>ร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (สคส.) หากเชื่อว่าข้อมูลของคุณถูกนำไปใช้โดยมิชอบ</li>
+          </ul>
+          <p class="mt-1"><strong>วิธีขอลบข้อมูล:</strong></p>
+          <ul class="list-disc pl-5 space-y-1 mt-1">
+            <li><strong>ลบข้อมูลทั้งบ้าน</strong> (เฉพาะแอดมิน): ในแอป ⚙️ ตั้งค่าบ้าน › ลบข้อมูลบ้านทั้งหมด (พิมพ์ชื่อบ้านเพื่อยืนยัน) หรือพิมพ์ในกลุ่ม “พี่เพ็ญ ลบข้อมูลบ้าน” แล้วกดยืนยันสองครั้ง</li>
+            <li>ระบบจะรอ <strong>7 วัน</strong> ก่อนลบจริง ระหว่างนี้พี่เพ็ญจะไม่ตอบและไม่ส่งข้อความ แอดมินยกเลิกได้ด้วย “พี่เพ็ญ ยกเลิกการลบ” หรือปุ่มในแอป</li>
+            <li>เมื่อครบ 7 วัน จะลบชีตข้อมูลบ้าน รายชื่อสมาชิก บันทึกการใช้งาน และไฟล์สำรองของบ้านนั้น แล้วพี่เพ็ญจะออกจากกลุ่ม เหลือไว้เพียงบันทึกว่ามีการลบ (รหัสบ้านและวันที่ ไม่มีชื่อหรือข้อมูลส่วนตัว) สำเนาสำรองรวมของระบบจะหมดอายุเองภายใน 14 วัน</li>
+            <li><strong>ลบข้อมูลของคุณคนเดียว:</strong> พิมพ์ “พี่เพ็ญ ลบข้อมูลของฉัน” ทีมงานจะลบภายใน 7 วัน ชื่อในประวัติจะเปลี่ยนเป็น “อดีตสมาชิก” เพื่อให้ยอดรวมของบ้านยังถูกต้อง</li>
+          </ul>
+          <p class="mt-1">
+            หากต้องการใช้สิทธิ์ใดๆ ข้างต้น กรุณาติดต่อผ่านช่องทางในข้อ 1 เราจะตอบกลับภายใน <strong>30 วัน</strong>
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">11. กรณีเด็กและเยาวชน</h4>
+          <p class="mt-1">
+            หากมีเด็กหรือเยาวชนในบ้านใช้งานพี่เพ็ญ แอดมินของกลุ่มบ้าน (ซึ่งควรเป็นบิดา มารดา หรือผู้ปกครอง) จะเป็นผู้ให้ความยินยอมแทน
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">12. การเปลี่ยนแปลงประกาศฉบับนี้</h4>
+          <p class="mt-1">
+            หากมีการเปลี่ยนแปลงประกาศฉบับนี้ระหว่างโครงการทดลอง เราจะแจ้งให้บ้านของคุณทราบในกลุ่ม LINE ก่อนที่การเปลี่ยนแปลงจะมีผลบังคับใช้
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">13. การให้ความยินยอม (Consent)</h4>
+          <p class="mt-1">การยืนยันด้านล่างถือว่าแอดมินกลุ่มบ้านตกลงในนามของสมาชิกในบ้านว่า:</p>
+          <ul class="list-disc pl-5 space-y-1 mt-1">
+            <li>ได้อ่านประกาศฉบับนี้และส่งต่อให้สมาชิกในกลุ่มบ้านรับทราบแล้ว</li>
+            <li>ยินยอมให้พี่เพ็ญเก็บรวบรวมและใช้ข้อมูลตามที่ระบุไว้ข้างต้น รวมถึงการส่งข้อความไปยัง Gemini API หรือ OpenAI API</li>
+          </ul>
+          <div>
+            <p class="mt-1">ชื่อบ้าน: ______________________</p>
+            <p class="mt-1">ชื่อแอดมิน: ______________________</p>
+            <p class="mt-1">วันที่: ______________________</p>
+          </div>
+          <p class="mt-1">
+            วิธียืนยัน: ในกลุ่ม LINE แอดมินกดปุ่ม <strong>“ยอมรับ”</strong> เมื่อพี่เพ็ญแสดงประกาศนี้ระหว่างขั้นตอนเริ่มต้นใช้งาน
+          </p>
+        </div>
+      
+      </div>
+
+      <div class="px-6 py-4 border-t border-hairline bg-cream flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="copy-pdpa-btn" class="inline-flex items-center gap-2 bg-warmwhite hover:bg-sage-soft text-ink font-semibold text-[15px] px-4 py-2.5 rounded-xl border border-hairline transition-colors">
+          <span aria-hidden="true">📋</span>
+          <span>คัดลอกฉบับเต็ม</span>
+        </button>
+        <button type="button" id="close-pdpa-footer-btn" class="bg-sage-dark hover:bg-forest text-white text-[15px] font-semibold px-6 py-2.5 rounded-xl transition-colors">
+          เข้าใจแล้ว
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TERMS OF USE MODAL ==================== -->
+  <div
+    id="terms-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="terms-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-deep/65 backdrop-blur-xs"
+  >
+    <div class="bg-warmwhite rounded-[28px] border border-hairline shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden fade-in-panel">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between gap-3 bg-cream">
+        <div>
+          <h3 id="terms-modal-title" class="text-[18px] sm:text-[20px] font-bold text-ink">📄 ข้อกำหนดการใช้งาน — พี่เพ็ญ</h3>
+          <p class="text-[13px] text-ink-muted">ฉบับช่วงทดลอง (Pilot) · อัปเดตล่าสุด: 13 ธ.ค. 2026</p>
+        </div>
+        <button type="button" id="close-terms-btn" aria-label="ปิดหน้าต่าง" class="w-9 h-9 rounded-xl flex items-center justify-center text-ink-muted hover:bg-hairline/70 hover:text-ink text-lg shrink-0">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto custom-scroll space-y-4 text-[15px] text-ink-muted leading-relaxed">
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">1. ผู้ให้บริการ</h4>
+          <p class="mt-1">บริการ “พี่เพ็ญ” (@ppen) ให้บริการโดย Baha Studio (นายสืบสกุล บาฮา) ติดต่อได้ที่อีเมล suebsakul.baha@gmail.com หรือ LINE: suebsakulb</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">2. บริการช่วงทดลอง</h4>
+          <p class="mt-1">พี่เพ็ญเป็นบริการช่วงทดลอง (Pilot) ให้บริการตามสภาพที่เป็นอยู่ อาจมีการปรับปรุง เปลี่ยนแปลง หรือหยุดให้บริการชั่วคราว โดยจะแจ้งในกลุ่ม LINE ของบ้านล่วงหน้าเมื่อทำได้</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">3. ค่าบริการ</h4>
+          <p class="mt-1">ใช้ฟรีตลอดช่วงทดลอง ไม่มีการเก็บเงินและไม่มีการหักเงินอัตโนมัติ หากมีแพ็กเกจเสียเงินในอนาคต จะแจ้งราคาและเงื่อนไขล่วงหน้า และบ้านเลือกได้เองว่าจะใช้ต่อหรือไม่</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">4. วันหมดอายุและเมนูเป็นการประมาณ</h4>
+          <p class="mt-1">วันหมดอายุที่พี่เพ็ญตั้งให้เป็นการคาดคะเน ไม่ใช่การรับรองความปลอดภัยของอาหาร กรุณาดูฉลาก สี และกลิ่นก่อนรับประทานทุกครั้ง เมนูที่แนะนำเป็นเพียงไอเดีย กรุณาตรวจสอบเรื่องการแพ้อาหารเอง</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">5. AI อาจเข้าใจผิดได้</h4>
+          <p class="mt-1">พี่เพ็ญใช้ AI อ่านข้อความ บางครั้งอาจจดผิดหรือเข้าใจผิด ทุกการบันทึกกด ↩️ ยกเลิกได้ และแก้ไขได้ในแอป</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">6. ขีดจำกัดการใช้งาน</h4>
+          <p class="mt-1">เพื่อให้ทุกบ้านใช้ได้ทั่วถึง จำนวนบ้าน จำนวนสมาชิกต่อกลุ่ม และจำนวนครั้งที่คุยกับ AI ต่อวันมีขีดจำกัด เมื่อเต็ม บ้านใหม่จะเข้าคิวรอ</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">7. การใช้งานที่ไม่อนุญาต</h4>
+          <p class="mt-1">ห้ามใช้พี่เพ็ญเพื่อการที่ผิดกฎหมาย ส่งสแปม หรือพยายามเข้าถึงข้อมูลของบ้านอื่น ผู้ให้บริการอาจระงับการใช้งานของกลุ่มที่ทำเช่นนี้</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">8. ข้อมูลส่วนบุคคล</h4>
+          <p class="mt-1">การเก็บและใช้ข้อมูลเป็นไปตามประกาศความเป็นส่วนตัว (PDPA) ของพี่เพ็ญ</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">9. การเลิกใช้งาน</h4>
+          <p class="mt-1">เลิกใช้ได้ทุกเมื่อโดยนำพี่เพ็ญออกจากกลุ่ม และแอดมินบ้านสั่งลบข้อมูลทั้งบ้านได้เองตามวิธีในประกาศความเป็นส่วนตัว</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">10. ความรับผิด</h4>
+          <p class="mt-1">ผู้ให้บริการไม่รับผิดชอบความเสียหายที่เกิดจากการพึ่งพาวันหมดอายุ เมนู หรือคำแนะนำของพี่เพ็ญ เท่าที่กฎหมายอนุญาต</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-[16px] text-ink">11. กฎหมายที่ใช้บังคับ</h4>
+          <p class="mt-1">ข้อกำหนดนี้อยู่ภายใต้กฎหมายไทย หากมีการเปลี่ยนแปลงในสาระสำคัญ จะแจ้งในกลุ่ม LINE ของบ้านก่อนมีผล</p>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-t border-hairline bg-cream flex justify-end">
+        <button type="button" id="close-terms-footer-btn" class="bg-sage-dark hover:bg-forest text-white text-[15px] font-semibold px-6 py-2.5 rounded-xl transition-colors">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="app-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 bg-forest-deep text-[#fffdf9] text-[15px] font-semibold px-5 py-3.5 rounded-full shadow-xl max-w-[92vw] text-center border border-white/15"
+  >
+    <span class="text-honey" aria-hidden="true">✓</span>
+    <span id="app-toast-text">ดำเนินการเรียบร้อยค่ะ</span>
+  </div>
+
+  <!-- ==================== SELF-CONTAINED VANILLA JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var LINE_ID = '@ppen';
+      var LINE_URL = 'https://line.me/R/ti/p/@ppen';
+      var QR_FALLBACK_URL = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(LINE_URL);
+
+      /* 0. Toast & Safe Clipboard Copy (document.execCommand) */
+      var toastEl = document.getElementById('app-toast');
+      var toastTextEl = document.getElementById('app-toast-text');
+      var toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastTextEl) return;
+        toastTextEl.textContent = message;
+        toastEl.classList.remove('hidden');
+        toastEl.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('hidden');
+          toastEl.classList.remove('flex');
+        }, 2800);
+      }
+
+      function copyTextSafely(text, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('กรุณาคัดลอกด้วยตนเอง: ' + LINE_ID);
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* 1. Watercolor Avatar Fallback (30-35 Thai woman, no hijab, cream top, soft sage bg) */
+      var phiPhenFallbackSvg = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">' +
+          '<defs>' +
+            '<radialGradient id="sageBg" cx="50%" cy="38%" r="68%">' +
+              '<stop offset="0%" stop-color="#f4f8f3"/>' +
+              '<stop offset="100%" stop-color="#dde9da"/>' +
+            '</radialGradient>' +
+            '<radialGradient id="rosyCheek" cx="50%" cy="50%" r="50%">' +
+              '<stop offset="0%" stop-color="#b85224" stop-opacity="0.34"/>' +
+              '<stop offset="100%" stop-color="#b85224" stop-opacity="0"/>' +
+            '</radialGradient>' +
+          '</defs>' +
+          '<rect width="180" height="180" fill="url(#sageBg)"/>' +
+          '<ellipse cx="26" cy="40" rx="16" ry="7" transform="rotate(-30 26 40)" fill="#55734f" opacity="0.22"/>' +
+          '<ellipse cx="154" cy="44" rx="15" ry="6.5" transform="rotate(25 154 44)" fill="#55734f" opacity="0.20"/>' +
+          '<path d="M43 82 C37 122 45 148 56 164 L124 164 C135 148 143 122 137 82 C133 40 110 25 90 25 C70 25 47 40 43 82 Z" fill="#3e2c23"/>' +
+          '<path d="M24 180 C30 142 54 128 90 128 C126 128 150 142 156 180 Z" fill="#fffdf9"/>' +
+          '<path d="M62 128 L90 150 L118 128 L108 124 L90 138 L72 124 Z" fill="#55734f"/>' +
+          '<rect x="78" y="108" width="24" height="24" rx="11" fill="#ebc0a0"/>' +
+          '<circle cx="53" cy="84" r="8" fill="#ebc0a0"/>' +
+          '<circle cx="127" cy="84" r="8" fill="#ebc0a0"/>' +
+          '<path d="M54 76 C54 48 70 38 90 38 C110 38 126 48 126 76 C126 104 110 120 90 120 C70 120 54 104 54 76 Z" fill="#f3cbb0"/>' +
+          '<path d="M52 74 C54 46 72 34 92 35 C114 36 128 48 128 74 C120 56 104 49 86 52 C70 54 60 62 52 74 Z" fill="#3e2c23"/>' +
+          '<path d="M67 70 Q74 66 81 70" stroke="#3e2c23" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+          '<path d="M99 70 Q106 66 113 70" stroke="#3e2c23" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+          '<circle cx="74" cy="80" r="3.6" fill="#243024"/>' +
+          '<circle cx="106" cy="80" r="3.6" fill="#243024"/>' +
+          '<circle cx="75.3" cy="78.6" r="1.2" fill="#ffffff"/>' +
+          '<circle cx="107.3" cy="78.6" r="1.2" fill="#ffffff"/>' +
+          '<circle cx="65" cy="91" r="10.5" fill="url(#rosyCheek)"/>' +
+          '<circle cx="115" cy="91" r="10.5" fill="url(#rosyCheek)"/>' +
+          '<path d="M78 97 Q90 107 102 97" stroke="#963f18" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
+        '</svg>'
+      );
+
+      document.querySelectorAll('img[data-avatar="phiphen"]').forEach(function (img) {
+        img.addEventListener('error', function () {
+          if (img.src !== phiPhenFallbackSvg) img.src = phiPhenFallbackSvg;
+        });
+        if (img.complete && img.naturalWidth === 0) img.src = phiPhenFallbackSvg;
+      });
+
+      /* QR Code Renderer (renders reliably when container is visible) */
+      function renderQrInto(containerEl, size) {
+        if (!containerEl) return;
+        if (typeof window.QRCode === 'function') {
+          try {
+            containerEl.innerHTML = '';
+            new window.QRCode(containerEl, {
+              text: LINE_URL,
+              width: size,
+              height: size,
+              colorDark: '#243024',
+              colorLight: '#ffffff',
+              correctLevel: window.QRCode.CorrectLevel.M,
+            });
+            return;
+          } catch (err) {
+            // Fall through to image fallback
+          }
+        }
+        containerEl.innerHTML = '<img src="' + QR_FALLBACK_URL + '" alt="QR Code เพิ่มเพื่อนพี่เพ็ญ @ppen" class="w-full h-full object-contain rounded-lg" />';
+      }
+
+      window.addEventListener('load', function () {
+        renderQrInto(document.getElementById('footer-qr-box'), 196);
+      });
+
+      /* 2. Mobile Menu Toggle */
+      var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var menuIconOpen = document.getElementById('menu-icon-open');
+      var menuIconClose = document.getElementById('menu-icon-close');
+
+      function setMobileMenu(open) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        if (menuIconOpen) menuIconOpen.classList.toggle('hidden', open);
+        if (menuIconClose) menuIconClose.classList.toggle('hidden', !open);
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          setMobileMenu(mobileMenu.classList.contains('hidden'));
+        });
+      }
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () { setMobileMenu(false); });
+      });
+
+      /* 3. Hero Undo Toggle */
+      var heroUndoBtn = document.getElementById('hero-undo-btn');
+      var heroReplyActive = document.getElementById('hero-reply-active');
+      var heroReplyCanceled = document.getElementById('hero-reply-canceled');
+      var isHeroCanceled = false;
+
+      if (heroUndoBtn && heroReplyActive && heroReplyCanceled) {
+        heroUndoBtn.addEventListener('click', function () {
+          isHeroCanceled = !isHeroCanceled;
+          heroReplyActive.classList.toggle('hidden', isHeroCanceled);
+          heroReplyCanceled.classList.toggle('hidden', !isHeroCanceled);
+          heroUndoBtn.textContent = isHeroCanceled ? '↺ ลองเพิ่มกลับ' : '↩️ ยกเลิก';
+          showToast(isHeroCanceled ? 'ยกเลิกรายการปลาทู 4 ตัวแล้วค่ะ ↩️' : 'เพิ่มปลาทู 4 ตัวกลับเข้าตู้แล้วค่ะ 🐟');
+        });
+      }
+
+      /* 4. Section 2: 4-Step Loop Switcher (pure .is-active toggle) */
+      var loopTabBtns = document.querySelectorAll('.loop-tab');
+      var loopPanels = document.querySelectorAll('.loop-panel');
+
+      loopTabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-loop-tab');
+          loopTabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          loopPanels.forEach(function (panel) {
+            panel.classList.toggle('hidden', panel.id !== targetId);
+          });
+        });
+      });
+
+      /* 5. Section 2 Panel ③: 7-Menu Catalog + Synced Shopping List Set */
+      var shoppingSet = new Set();
+      var shoppingCountNumEl = document.getElementById('shopping-count-num');
+      var shoppingBadgeBtn = document.getElementById('shopping-badge-btn');
+      var shoppingDrawerEl = document.getElementById('shopping-drawer');
+      var shoppingDrawerListEl = document.getElementById('shopping-drawer-list');
+      var closeShoppingDrawerBtn = document.getElementById('close-shopping-drawer');
+      var clearShoppingBtn = document.getElementById('clear-shopping-btn');
+
+      var menusCatalog = {
+        'ปลานึ่งซีอิ๊ว': {
+          title: 'ปลานึ่งซีอิ๊ว',
+          badge: { text: '❌ ขาด 1 อย่างหลัก · ⚠️ เครื่องปรุงหมด 1', cls: 'text-brick bg-brick-soft' },
+          main: [
+            { text: '❌ ปลากะพง / ปลาดอรี่ / ปลาทับทิม' },
+            { text: '✅ ขิง' },
+            { text: '✅ ต้นหอม', badge: '⏰ หมดวันนี้', urgent: true },
+          ],
+          optional: [
+            { text: '✅ ขึ้นฉ่าย', badge: '⏰ อีก 1 วัน' },
+            { text: '❌ เห็ดหอม' },
+            { text: '✅ พริก' },
+          ],
+          seasonings: 'ซีอิ๊วขาว, น้ำมันงา, น้ำตาล, พริกไทย',
+          outOfStock: 'ซีอิ๊วขาว',
+          missingItems: ['ปลากะพง', 'ซีอิ๊วขาว'],
+        },
+        'ปลาผัดขึ้นฉ่าย': {
+          title: 'ปลาผัดขึ้นฉ่าย',
+          badge: { text: '✅ ทำได้เลย ของครบ!', cls: 'text-sage-dark bg-sage-soft' },
+          main: [
+            { text: '✅ ปลาทู', badge: '⏰ อีก 1 วัน' },
+            { text: '✅ ขึ้นฉ่าย', badge: '⏰ หมดวันนี้', urgent: true },
+          ],
+          optional: [
+            { text: '✅ ขิง' },
+            { text: '✅ ต้นหอม', badge: '⏰ หมดวันนี้', urgent: true },
+            { text: '✅ พริก' },
+          ],
+          seasonings: 'น้ำมันหอย, น้ำตาล, พริกไทย, น้ำมันพืช',
+          outOfStock: '',
+          missingItems: [],
+        },
+        'แกงจืดไข่น้ำ': {
+          title: 'แกงจืดไข่น้ำ',
+          badge: { text: '✅ ทำได้เลย ของครบ!', cls: 'text-sage-dark bg-sage-soft' },
+          main: [
+            { text: '✅ ไข่ไก่' },
+            { text: '✅ ต้นหอม', badge: '⏰ อีก 1 วัน' },
+          ],
+          optional: [
+            { text: '✅ ขึ้นฉ่าย', badge: '⏰ อีก 1 วัน' },
+            { text: '✅ กระเทียม' },
+          ],
+          seasonings: 'เกลือ, พริกไทย, น้ำมันพืช',
+          outOfStock: '',
+          missingItems: [],
+        },
+        'ไข่เจียว': {
+          title: 'ไข่เจียว',
+          badge: { text: '✅ ทำได้เลย ของครบ!', cls: 'text-sage-dark bg-sage-soft' },
+          main: [
+            { text: '✅ ไข่ไก่' },
+          ],
+          optional: [
+            { text: '✅ ต้นหอม', badge: '⏰ หมดวันนี้', urgent: true },
+            { text: '✅ อกไก่สับ', badge: '⏰ อีก 2 วัน' },
+            { text: '✅ พริก' },
+          ],
+          seasonings: 'น้ำปลา, น้ำมันพืช',
+          outOfStock: '',
+          missingItems: [],
+        },
+        'ไข่ตุ๋น': {
+          title: 'ไข่ตุ๋น',
+          badge: { text: '✅ ทำได้เลย ของครบ!', cls: 'text-sage-dark bg-sage-soft' },
+          main: [
+            { text: '✅ ไข่ไก่' },
+          ],
+          optional: [
+            { text: '✅ ต้นหอม', badge: '⏰ หมดวันนี้', urgent: true },
+            { text: '✅ อกไก่สับ', badge: '⏰ อีก 2 วัน' },
+          ],
+          seasonings: 'น้ำปลา, พริกไทย',
+          outOfStock: '',
+          missingItems: [],
+        },
+        'ข้าวต้มหมูสับ': {
+          title: 'ข้าวต้มหมูสับ',
+          badge: { text: '❌ ขาด 1 อย่างหลัก · ⚠️ เครื่องปรุงหมด 1', cls: 'text-brick bg-brick-soft' },
+          main: [
+            { text: '❌ หมูสับ' },
+            { text: '✅ ข้าวสวย' },
+          ],
+          optional: [
+            { text: '✅ ขึ้นฉ่าย', badge: '⏰ อีก 1 วัน' },
+            { text: '✅ ต้นหอม', badge: '⏰ หมดวันนี้', urgent: true },
+            { text: '✅ กระเทียมเจียว' },
+          ],
+          seasonings: 'ซีอิ๊วขาว, พริกไทย, น้ำปลา',
+          outOfStock: 'ซีอิ๊วขาว',
+          missingItems: ['หมูสับ', 'ซีอิ๊วขาว'],
+        },
+        'ผัดวุ้นเส้นใส่ไข่': {
+          title: 'ผัดวุ้นเส้นใส่ไข่',
+          badge: { text: '❌ ขาด 1 อย่างหลัก', cls: 'text-brick bg-brick-soft' },
+          main: [
+            { text: '❌ วุ้นเส้น' },
+            { text: '✅ ไข่ไก่' },
+          ],
+          optional: [
+            { text: '✅ ขึ้นฉ่าย', badge: '⏰ อีก 1 วัน' },
+            { text: '✅ ต้นหอม', badge: '⏰ หมดวันนี้', urgent: true },
+            { text: '✅ อกไก่', badge: '⏰ อีก 2 วัน' },
+          ],
+          seasonings: 'น้ำมันหอย, น้ำตาล, น้ำมันพืช, กระเทียม',
+          outOfStock: '',
+          missingItems: ['วุ้นเส้น'],
+        },
+      };
+
+      function syncAllShoppingUI() {
+        if (shoppingCountNumEl) shoppingCountNumEl.textContent = String(shoppingSet.size);
+        if (clearShoppingBtn) clearShoppingBtn.classList.toggle('hidden', shoppingSet.size === 0);
+
+        if (shoppingDrawerListEl) {
+          if (shoppingSet.size === 0) {
+            shoppingDrawerListEl.innerHTML = '<span class="text-ink-muted">ยังไม่มีรายการ ลองกดปุ่ม + ที่เมนูหรือของที่ขาดได้เลยค่ะ</span>';
+          } else {
+            shoppingDrawerListEl.innerHTML = Array.from(shoppingSet).map(function (item) {
+              return (
+                '<span class="inline-flex items-center gap-2 bg-cream border border-sage/35 text-ink font-semibold px-3.5 py-1.5 rounded-full">' +
+                  '<span>' + item + '</span>' +
+                  '<button type="button" data-remove-shop-item="' + item + '" aria-label="ลบ ' + item + '" class="text-ink-muted hover:text-brick font-bold">×</button>' +
+                '</span>'
+              );
+            }).join('');
+          }
+        }
+
+        document.querySelectorAll('.shop-add-pill').forEach(function (btn) {
+          var items = (btn.getAttribute('data-shop-item') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          var allIn = items.length > 0 && items.every(function (it) { return shoppingSet.has(it); });
+          var defaultLabel = '+ ' + items.join(', ');
+          if (allIn) {
+            btn.textContent = '✓ ในรายการซื้อแล้ว';
+            btn.classList.add('bg-sage-dark', 'text-white', 'border-sage-dark');
+            btn.classList.remove('text-sage-dark', 'bg-warmwhite', 'border-sage');
+          } else {
+            btn.textContent = defaultLabel;
+            btn.classList.remove('bg-sage-dark', 'text-white', 'border-sage-dark');
+            btn.classList.add('text-sage-dark', 'bg-warmwhite', 'border-sage');
+          }
+        });
+
+        var detailBtn = document.getElementById('detail-missing-btn');
+        if (detailBtn) {
+          var missing = (detailBtn.getAttribute('data-missing-items') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          var allMissingAdded = missing.length > 0 && missing.every(function (it) { return shoppingSet.has(it); });
+          if (allMissingAdded) {
+            detailBtn.textContent = '✅ อยู่ในรายการซื้อแล้ว (' + missing.join(', ') + ')';
+            detailBtn.classList.remove('bg-sage-dark', 'hover:bg-forest');
+            detailBtn.classList.add('bg-forest');
+          } else {
+            detailBtn.textContent = '+ ใส่ของที่ขาดลงรายการซื้อ (' + missing.join(', ') + ')';
+            detailBtn.classList.add('bg-sage-dark', 'hover:bg-forest');
+            detailBtn.classList.remove('bg-forest');
+          }
+        }
+      }
+
+      function buildIngredientListHtml(items) {
+        return items.map(function (row) {
+          var badgeCls = row.urgent ? 'bg-brick-soft text-brick' : 'bg-ambermuted-soft text-ambermuted';
+          var badge = row.badge
+            ? ' <span class="text-[13px] font-semibold px-2.5 py-0.5 rounded-full ' + badgeCls + '">' + row.badge + '</span>'
+            : '';
+          return '<li class="flex flex-wrap items-center gap-2 text-ink"><span>' + row.text + '</span>' + badge + '</li>';
+        }).join('');
+      }
+
+      function renderRightMenuDetail(menuKey) {
+        var menu = menusCatalog[menuKey];
+        var detailCardEl = document.getElementById('menu-detail-card');
+        if (!menu || !detailCardEl) return;
+
+        var outOfStockHtml = menu.outOfStock
+          ? '<div class="bg-ambermuted-soft border border-ambermuted/35 text-ambermuted font-bold px-3.5 py-2.5 rounded-xl">⚠️ หมดแล้ว: ' + menu.outOfStock + '</div>'
+          : '';
+
+        var actionHtml = menu.missingItems.length > 0
+          ? '<div class="pt-1">' +
+              '<button type="button" id="detail-missing-btn" data-missing-items="' + menu.missingItems.join(',') + '" class="w-full py-3 px-4 rounded-2xl bg-sage-dark hover:bg-forest text-white font-semibold text-[15px] shadow-xs transition-colors">' +
+                '+ ใส่ของที่ขาดลงรายการซื้อ (' + menu.missingItems.join(', ') + ')' +
+              '</button>' +
+            '</div>'
+          : '<div class="pt-1 bg-sage-soft border border-sage/30 text-sage-dark font-semibold px-4 py-3 rounded-2xl text-center">' +
+              '✅ วัตถุดิบพร้อมครบแล้ว ลงมือทำมื้อนี้ได้เลยค่ะ 🍳' +
+            '</div>';
+
+        detailCardEl.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline fade-in-panel">' +
+            '<h4 class="font-bold text-[19px] text-ink">🍳 ' + menu.title + '</h4>' +
+            '<span class="inline-flex items-center text-[13px] font-bold px-3 py-1 rounded-full ' + menu.badge.cls + '">' + menu.badge.text + '</span>' +
+          '</div>' +
+          '<div class="space-y-1.5 fade-in-panel">' +
+            '<div class="text-[14px] font-bold text-ink-muted">วัตถุดิบหลัก</div>' +
+            '<ul class="space-y-1.5">' + buildIngredientListHtml(menu.main) + '</ul>' +
+          '</div>' +
+          '<div class="space-y-1.5 pt-1 fade-in-panel">' +
+            '<div class="text-[14px] font-bold text-ink-muted">ใส่เพิ่มได้ (ไม่มีก็ทำได้)</div>' +
+            '<ul class="space-y-1.5">' + buildIngredientListHtml(menu.optional) + '</ul>' +
+          '</div>' +
+          '<div class="pt-3 border-t border-hairline space-y-2 text-[14px] sm:text-[15px] fade-in-panel">' +
+            '<p class="text-ink-muted">🧂 <strong class="text-ink">เครื่องปรุง:</strong> ' + menu.seasonings + '</p>' +
+            outOfStockHtml +
+          '</div>' +
+          actionHtml;
+
+        document.querySelectorAll('.menu-select-card').forEach(function (card) {
+          var isSelected = card.getAttribute('data-select-menu') === menuKey;
+          card.classList.toggle('border-2', isSelected);
+          card.classList.toggle('border-sage-dark', isSelected);
+          card.classList.toggle('bg-sage-soft/65', isSelected);
+          card.classList.toggle('border-hairline', !isSelected);
+          card.classList.toggle('bg-cream', !isSelected);
+        });
+
+        document.querySelectorAll('.menu-select-wrap').forEach(function (wrap) {
+          var isSelected = wrap.getAttribute('data-select-menu-wrap') === menuKey;
+          wrap.classList.toggle('border-2', isSelected);
+          wrap.classList.toggle('border-sage-dark', isSelected);
+          wrap.classList.toggle('bg-sage-soft/65', isSelected);
+          wrap.classList.toggle('border-hairline', !isSelected);
+          wrap.classList.toggle('bg-cream', !isSelected);
+        });
+
+        syncAllShoppingUI();
+      }
+
+      document.querySelectorAll('[data-select-menu]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-select-menu');
+          if (key) renderRightMenuDetail(key);
+        });
+      });
+
+      var detailCardContainer = document.getElementById('menu-detail-card');
+      if (detailCardContainer) {
+        detailCardContainer.addEventListener('click', function (e) {
+          var btn = e.target.closest('#detail-missing-btn');
+          if (!btn) return;
+          var items = (btn.getAttribute('data-missing-items') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          var allIn = items.every(function (it) { return shoppingSet.has(it); });
+          if (!allIn) {
+            items.forEach(function (it) { shoppingSet.add(it); });
+            showToast('เพิ่ม ' + items.join(', ') + ' ลงรายการซื้อแล้วค่ะ 🛒');
+          } else {
+            items.forEach(function (it) { shoppingSet.delete(it); });
+            showToast('นำ ' + items.join(', ') + ' ออกจากรายการซื้อแล้วค่ะ');
+          }
+          syncAllShoppingUI();
+        });
+      }
+
+      document.querySelectorAll('.shop-add-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var items = (btn.getAttribute('data-shop-item') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          var allIn = items.every(function (it) { return shoppingSet.has(it); });
+          if (!allIn) {
+            items.forEach(function (it) { shoppingSet.add(it); });
+            showToast('เพิ่ม ' + items.join(', ') + ' ลงรายการซื้อแล้วค่ะ 🛒');
+          } else {
+            items.forEach(function (it) { shoppingSet.delete(it); });
+            showToast('นำ ' + items.join(', ') + ' ออกจากรายการซื้อแล้วค่ะ');
+          }
+          syncAllShoppingUI();
+        });
+      });
+
+      if (shoppingBadgeBtn && shoppingDrawerEl) {
+        shoppingBadgeBtn.addEventListener('click', function () {
+          var willOpen = shoppingDrawerEl.classList.contains('hidden');
+          shoppingDrawerEl.classList.toggle('hidden', !willOpen);
+          shoppingBadgeBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+      }
+      if (closeShoppingDrawerBtn && shoppingDrawerEl && shoppingBadgeBtn) {
+        closeShoppingDrawerBtn.addEventListener('click', function () {
+          shoppingDrawerEl.classList.add('hidden');
+          shoppingBadgeBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+      if (clearShoppingBtn) {
+        clearShoppingBtn.addEventListener('click', function () {
+          shoppingSet.clear();
+          syncAllShoppingUI();
+          showToast('ล้างรายการซื้อทั้งหมดแล้วค่ะ');
+        });
+      }
+      if (shoppingDrawerListEl) {
+        shoppingDrawerListEl.addEventListener('click', function (e) {
+          var rmBtn = e.target.closest('[data-remove-shop-item]');
+          if (!rmBtn) return;
+          shoppingSet.delete(rmBtn.getAttribute('data-remove-shop-item'));
+          syncAllShoppingUI();
+        });
+      }
+
+      renderRightMenuDetail('ปลานึ่งซีอิ๊ว');
+
+      /* 6. Section 2 Panel ②: Interactive 4-Item Fridge Flex Card (zero overdue) */
+      var initialFridgeItems = [
+        { id: 'morningglory', dot: '🔴', name: 'ผักบุ้ง', days: 0, frozen: false, countable: false, qty: 1 },
+        { id: 'mackerel', dot: '🟡', name: 'ปลาทู ×4', days: 1, frozen: false, countable: false, qty: 1 },
+        { id: 'chicken', dot: '🟡', name: 'อกไก่ 1 แพ็ค', days: 2, frozen: false, countable: false, qty: 1 },
+        { id: 'eggs', dot: '🟢', name: 'ไข่ไก่', days: 14, frozen: false, countable: true, qty: 12 },
+      ];
+
+      var fridgeItems = JSON.parse(JSON.stringify(initialFridgeItems));
+      var fridgeModified = false;
+      var showEggPrompt = false;
+      var fridgeRowsEl = document.getElementById('fridge-card-rows');
+      var fridgeTotalCountEl = document.getElementById('fridge-total-count');
+      var resetFridgeBtn = document.getElementById('reset-fridge-btn');
+
+      function getExpiryPillHtml(item) {
+        if (item.frozen) {
+          return '<button type="button" data-fridge-act="extend" data-item-id="' + item.id + '" class="inline-flex items-center gap-1 text-[13px] font-bold bg-sage-soft hover:bg-sage/25 text-sage-dark px-2.5 py-1 rounded-full border border-sage/30 transition-colors">ฟรีซ · อีก ' + item.days + ' วัน</button>';
+        }
+        if (item.days <= 0) {
+          return '<button type="button" data-fridge-act="extend" data-item-id="' + item.id + '" class="inline-flex items-center gap-1 text-[13px] font-bold bg-brick-soft hover:bg-brick/20 text-brick px-2.5 py-1 rounded-full border border-brick/30 transition-colors">หมดวันนี้ ›</button>';
+        }
+        if (item.days <= 2) {
+          return '<button type="button" data-fridge-act="extend" data-item-id="' + item.id + '" class="inline-flex items-center gap-1 text-[13px] font-bold bg-ambermuted-soft hover:bg-ambermuted/20 text-ambermuted px-2.5 py-1 rounded-full border border-ambermuted/30 transition-colors">อีก ' + item.days + ' วัน ›</button>';
+        }
+        return '<button type="button" data-fridge-act="extend" data-item-id="' + item.id + '" class="inline-flex items-center gap-1 text-[13px] font-bold bg-sage-soft hover:bg-sage/25 text-sage-dark px-2.5 py-1 rounded-full border border-sage/30 transition-colors">อีก ' + item.days + ' วัน ›</button>';
+      }
+
+      function renderFridgeCard() {
+        if (!fridgeRowsEl) return;
+        if (fridgeTotalCountEl) fridgeTotalCountEl.textContent = String(fridgeItems.length);
+        if (resetFridgeBtn) resetFridgeBtn.classList.toggle('hidden', !fridgeModified);
+
+        if (fridgeItems.length === 0) {
+          fridgeRowsEl.innerHTML =
+            '<div class="p-6 text-center text-ink-muted space-y-1.5">' +
+              '<p class="font-bold text-ink">เคลียร์ของในตู้เย็นตัวอย่างครบแล้วค่ะ 🎉</p>' +
+              '<p class="text-[14px]">กดปุ่ม “↺ รีเซ็ตตัวอย่าง” ด้านบนเพื่อลองเล่นใหม่ได้เลยค่ะ</p>' +
+            '</div>';
+          return;
+        }
+
+        fridgeRowsEl.innerHTML = fridgeItems.map(function (item) {
+          var displayName = item.dot + ' ' + (item.countable ? (item.name + ' ×' + item.qty) : item.name);
+          var freezeBtnHtml = item.frozen
+            ? '<span class="text-[13px] text-ink-muted px-2 py-1">ฟรีซแล้ว</span>'
+            : '<button type="button" data-fridge-act="freeze" data-item-id="' + item.id + '" title="ย้ายเข้าช่องฟรีซ +90 วัน" class="px-2.5 py-1.5 rounded-xl bg-cream hover:bg-sage-soft text-ink border border-hairline text-[13px] font-semibold transition-colors">❄️</button>';
+
+          var eggInlineHtml = '';
+          if (item.countable && showEggPrompt) {
+            eggInlineHtml =
+              '<div class="mt-3 bg-sage-soft border border-sage/30 rounded-2xl p-3.5 space-y-2 fade-in-panel">' +
+                '<div class="text-[14px] font-bold text-sage-dark">ใช้ไข่กี่ฟอง? <span class="font-normal">(เหลือ ' + item.qty + ' ฟอง)</span></div>' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<button type="button" data-egg-deduct="1" class="px-3.5 py-1.5 rounded-xl bg-warmwhite hover:bg-sage-dark hover:text-white text-ink font-semibold text-[14px] border border-hairline transition-colors">ใช้ 1 ฟอง</button>' +
+                  '<button type="button" data-egg-deduct="2" class="px-3.5 py-1.5 rounded-xl bg-warmwhite hover:bg-sage-dark hover:text-white text-ink font-semibold text-[14px] border border-hairline transition-colors">ใช้ 2 ฟอง</button>' +
+                  '<button type="button" data-egg-deduct="3" class="px-3.5 py-1.5 rounded-xl bg-warmwhite hover:bg-sage-dark hover:text-white text-ink font-semibold text-[14px] border border-hairline transition-colors">ใช้ 3 ฟอง</button>' +
+                  '<button type="button" data-egg-cancel class="ml-auto text-[13px] font-semibold text-ink-muted hover:text-ink underline">ยกเลิก</button>' +
+                '</div>' +
+              '</div>';
+          }
+
+          return (
+            '<div class="px-4 py-3.5 hover:bg-cream/60 transition-colors">' +
+              '<div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2.5">' +
+                '<div class="sm:col-span-5 font-bold text-ink">' + displayName + '</div>' +
+                '<div class="sm:col-span-3 sm:text-center">' + getExpiryPillHtml(item) + '</div>' +
+                '<div class="sm:col-span-4 flex flex-wrap items-center sm:justify-end gap-1.5">' +
+                  '<button type="button" data-fridge-act="use" data-item-id="' + item.id + '" title="ใช้แล้ว" class="px-2.5 py-1.5 rounded-xl bg-sage-soft hover:bg-sage-dark hover:text-white text-sage-dark border border-sage/30 text-[13px] font-bold transition-colors">✅</button>' +
+                  '<button type="button" data-fridge-act="trash" data-item-id="' + item.id + '" title="ทิ้งรายการนี้" class="px-2.5 py-1.5 rounded-xl bg-cream hover:bg-brick-soft text-ink border border-hairline text-[13px] transition-colors">🗑️</button>' +
+                  freezeBtnHtml +
+                '</div>' +
+              '</div>' +
+              eggInlineHtml +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      if (fridgeRowsEl) {
+        fridgeRowsEl.addEventListener('click', function (e) {
+          var eggDeductBtn = e.target.closest('[data-egg-deduct]');
+          if (eggDeductBtn) {
+            var amt = parseInt(eggDeductBtn.getAttribute('data-egg-deduct'), 10) || 1;
+            var eggIdx = fridgeItems.findIndex(function (x) { return x.id === 'eggs'; });
+            if (eggIdx !== -1) {
+              fridgeItems[eggIdx].qty = Math.max(0, fridgeItems[eggIdx].qty - amt);
+              var remaining = fridgeItems[eggIdx].qty;
+              if (remaining === 0) fridgeItems.splice(eggIdx, 1);
+              showEggPrompt = false;
+              fridgeModified = true;
+              renderFridgeCard();
+              showToast('ใช้ไข่ ' + amt + ' ฟอง แล้ว เหลือ ' + remaining + ' ฟองค่ะ ✅');
+            }
+            return;
+          }
+
+          if (e.target.closest('[data-egg-cancel]')) {
+            showEggPrompt = false;
+            renderFridgeCard();
+            return;
+          }
+
+          var actBtn = e.target.closest('[data-fridge-act]');
+          if (!actBtn) return;
+
+          var act = actBtn.getAttribute('data-fridge-act');
+          var id = actBtn.getAttribute('data-item-id');
+          var idx = fridgeItems.findIndex(function (x) { return x.id === id; });
+          if (idx === -1) return;
+
+          var item = fridgeItems[idx];
+          if (act === 'extend') {
+            item.days += 3;
+            if (item.days > 2 && !item.frozen) item.dot = '🟢';
+            else if (item.days > 0 && !item.frozen) item.dot = '🟡';
+            fridgeModified = true;
+            renderFridgeCard();
+            showToast('ต่ออายุ “' + item.name + '” เพิ่ม 3 วันแล้วค่ะ');
+          } else if (act === 'freeze') {
+            item.frozen = true;
+            item.dot = '❄️';
+            item.days = 90;
+            fridgeModified = true;
+            renderFridgeCard();
+            showToast('❄️ ย้าย “' + item.name + '” เข้าช่องฟรีซ (+90 วัน) แล้วค่ะ');
+          } else if (act === 'trash') {
+            var trashedName = item.name;
+            fridgeItems.splice(idx, 1);
+            fridgeModified = true;
+            renderFridgeCard();
+            showToast('🗑️ บันทึกทิ้ง “' + trashedName + '” ออกจากตู้แล้วค่ะ');
+          } else if (act === 'use') {
+            if (item.countable) {
+              showEggPrompt = !showEggPrompt;
+              renderFridgeCard();
+            } else {
+              var usedName = item.name;
+              fridgeItems.splice(idx, 1);
+              fridgeModified = true;
+              renderFridgeCard();
+              showToast('✅ ตัดสต็อก “' + usedName + '” ใช้แล้วเรียบร้อยค่ะ');
+            }
+          }
+        });
+      }
+
+      if (resetFridgeBtn) {
+        resetFridgeBtn.addEventListener('click', function () {
+          fridgeItems = JSON.parse(JSON.stringify(initialFridgeItems));
+          fridgeModified = false;
+          showEggPrompt = false;
+          renderFridgeCard();
+          showToast('รีเซ็ตการ์ดตู้เย็นเรียบร้อยค่ะ 🧊');
+        });
+      }
+
+      renderFridgeCard();
+
+      /* 7. Section 3: Proof Band Web App Toggle (.app-tab-btn pure .is-active) */
+      var appTabBtns = document.querySelectorAll('.app-tab-btn');
+      var appPanels = document.querySelectorAll('.app-panel');
+
+      appTabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-app-tab');
+          appTabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          appPanels.forEach(function (p) {
+            p.classList.toggle('hidden', p.id !== targetId);
+          });
+        });
+      });
+
+      /* 8. FAQ Accordion */
+      var faqBtns = document.querySelectorAll('.faq-btn');
+      faqBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+          var targetId = btn.getAttribute('aria-controls');
+          var targetPanel = targetId ? document.getElementById(targetId) : null;
+
+          faqBtns.forEach(function (other) {
+            if (other !== btn) {
+              other.setAttribute('aria-expanded', 'false');
+              var oid = other.getAttribute('aria-controls');
+              var op = oid ? document.getElementById(oid) : null;
+              if (op) op.classList.add('hidden');
+            }
+          });
+
+          btn.setAttribute('aria-expanded', String(!isExpanded));
+          if (targetPanel) targetPanel.classList.toggle('hidden', isExpanded);
+        });
+      });
+
+      /* 9. Modals (QR & PDPA) — Initialize Modal QR when visible! */
+      var qrModal = document.getElementById('qr-modal');
+      var pdpaModal = document.getElementById('pdpa-modal');
+      var termsModal = document.getElementById('terms-modal');
+      var modalQrRendered = false;
+
+      function openModal(modal) {
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        if (modal === qrModal && !modalQrRendered) {
+          renderQrInto(document.getElementById('modal-qr-box'), 200);
+          modalQrRendered = true;
+        }
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-qr]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openModal(qrModal); });
+      });
+      document.querySelectorAll('[data-open-pdpa]').forEach(function (btn) {
+        btn.addEventListener('click', function () { closeModal(termsModal); openModal(pdpaModal); });
+      });
+      document.querySelectorAll('[data-open-terms]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openModal(termsModal); });
+      });
+      ['close-terms-btn', 'close-terms-footer-btn'].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) b.addEventListener('click', function () { closeModal(termsModal); });
+      });
+
+      var closeQrBtn = document.getElementById('close-qr-btn');
+      var closePdpaBtn = document.getElementById('close-pdpa-btn');
+      var closePdpaFooterBtn = document.getElementById('close-pdpa-footer-btn');
+
+      if (closeQrBtn) closeQrBtn.addEventListener('click', function () { closeModal(qrModal); });
+      if (closePdpaBtn) closePdpaBtn.addEventListener('click', function () { closeModal(pdpaModal); });
+      if (closePdpaFooterBtn) closePdpaFooterBtn.addEventListener('click', function () { closeModal(pdpaModal); });
+
+      [qrModal, pdpaModal, termsModal].forEach(function (modal) {
+        if (!modal) return;
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal(modal);
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (qrModal && !qrModal.classList.contains('hidden')) closeModal(qrModal);
+          if (pdpaModal && !pdpaModal.classList.contains('hidden')) closeModal(pdpaModal);
+          if (termsModal && !termsModal.classList.contains('hidden')) closeModal(termsModal);
+        }
+      });
+
+      document.querySelectorAll('[data-copy-line-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          copyTextSafely(LINE_ID, 'คัดลอกไอดี @ppen แล้วค่ะ');
+        });
+      });
+
+      var copyPdpaBtn = document.getElementById('copy-pdpa-btn');
+      var pdpaFullContentEl = document.getElementById('pdpa-full-content');
+      if (copyPdpaBtn && pdpaFullContentEl) {
+        copyPdpaBtn.addEventListener('click', function () {
+          var fullText = 'ประกาศความเป็นส่วนตัวและความยินยอม (PDPA) — พี่เพ็ญ เวอร์ชัน 1 · อัปเดตล่าสุด: 30 พ.ย. 2026\n\n' +
+            pdpaFullContentEl.innerText.trim();
+          copyTextSafely(fullText, 'คัดลอกประกาศ PDPA ฉบับเต็ม 13 ข้อแล้วค่ะ');
+        });
+      }
+
+      /* 10. Scroll-Aware Sticky Mobile Bar & Desktop Floating QR */
+      var heroEl = document.getElementById('hero-section');
+      var finalCtaEl = document.getElementById('final-cta');
+      var stickyMobileBar = document.getElementById('sticky-mobile-bar');
+      var floatingDesktopQr = document.getElementById('floating-desktop-qr');
+      var heroVisible = true;
+      var finalCtaVisible = false;
+
+      function updateStickyVisibility() {
+        var shouldShow = !heroVisible && !finalCtaVisible;
+        [stickyMobileBar, floatingDesktopQr].forEach(function (el) {
+          if (!el) return;
+          el.classList.toggle('sticky-bar-visible', shouldShow);
+          el.classList.toggle('sticky-bar-hidden', !shouldShow);
+        });
+      }
+
+      if ('IntersectionObserver' in window && heroEl && finalCtaEl) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.target === heroEl) heroVisible = entry.isIntersecting;
+            if (entry.target === finalCtaEl) finalCtaVisible = entry.isIntersecting;
+          });
+          updateStickyVisibility();
+        }, { threshold: 0.12 });
+
+        observer.observe(heroEl);
+        observer.observe(finalCtaEl);
+      }
+    })();
+  </script>
+</body>
+</html>
