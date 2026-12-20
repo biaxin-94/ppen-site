@@ -118,7 +118,7 @@
     });
 
     // section_view: once per section per visit, when 40% of it is on screen
-    var ids = ['hero-section', 'food-loop', 'proof-band', 'backstory', 'how-to-start', 'faq', 'final-cta'];
+    var ids = ['hero-section', 'food-loop', 'proof-band', 'backstory', 'pricing', 'how-to-start', 'faq', 'final-cta'];
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
