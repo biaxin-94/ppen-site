@@ -3,9 +3,8 @@
 (function () {
   'use strict';
 
-  // Replace with the real GA4 Measurement ID (Admin > Data streams). While it is the placeholder,
-  // the bar still works but Google is never contacted.
-  var GA_ID = 'G-XXXXXXXXXX';
+  // GA4 Measurement ID (public by design; it is visible in the page source of every GA4 site).
+  var GA_ID = 'G-F4KGSVHTP6';
   var KEY = 'ppen.consent.v1';
   var loaded = false;
   var seen = {};

@@ -1,7 +1,7 @@
 # GA4 on ppen.in.th: where to look
 
-Setup: put the Measurement ID (G-XXXXXXXXXX) in `GA_ID` at the top of `analytics.js`. In GA4 Admin > Data settings > Data retention, choose 14 months.
-Until the ID is set, the cookie bar works but Google is never contacted.
+Setup: the Measurement ID lives in `GA_ID` at the top of `analytics.js`. In GA4 Admin > Data settings > Data retention, choose 14 months.
+The ID is set (G-F4KGSVHTP6).
 
 ## Events
 | Event | Parameter | When |
